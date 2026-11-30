@@ -1,0 +1,271 @@
+% =============================================================================
+% m21_ldt -- Statistical analysis (Methods) and Results
+% Draft for review. All statistics are taken from the R output of
+%   m21_ldt_single_trial.R        (trial-level data set)
+%   m21_ldt_single_trial_roi.R    (ROI models and reliability)
+%   m21_ldt_single_trial_scalp.R  (supplementary grid analyses)
+% Lines marked "% CHECK" need confirming before submission.
+% Requires: booktabs, amsmath (for \text in math mode)
+% =============================================================================
+
+\subsection{Statistical analysis}
+
+\paragraph{Individual-difference measures.}
+Orthographic Sensitivity (OS) and Language Proficiency (LP) were derived from a
+principal components analysis of the vocabulary, spelling and author recognition
+test scores, run on the 60 participants included in the ERP analyses. Scores were
+standardised before the analysis. The first component (54.0\% of the variance)
+loaded positively on all three measures (vocabulary .65, spelling .43, author
+recognition .63) and was taken as LP. The second component (28.7\% of the
+variance) loaded positively on spelling (.89) and negatively on vocabulary
+($-.23$) and author recognition ($-.39$), and was taken as OS. The two scores
+are uncorrelated by construction and are centred on zero ($SD_{\text{LP}} = 1.27$,
+$SD_{\text{OS}} = 0.93$).
+
+\paragraph{ERP measures.}
+Single-trial ERPs were obtained by assigning each critical item to its own bin.
+Mean amplitude was measured in two windows, 200--300\,ms (N250) and
+300--500\,ms (N400), relative to a $-200$ to 0\,ms baseline. Analyses used a
+central--parietal region of interest (ROI): C3, Cz, C4, CP1, CP2, CP5, CP6, P3,
+Pz and P4. P7 and P8 were excluded as too lateral. Amplitude was averaged over
+the ROI electrodes on each trial.
+
+\paragraph{Trial and item inclusion.}
+Trials rejected for artefacts were excluded. Three nonwords were removed because
+they were presented incorrectly: \textit{trueness} and \textit{boil} are real
+English words, and \textit{ime} was presented without its base. One word,
+\textit{design}, was removed because it is not suffixed. For one item, the
+complex and simple versions were presented in the opposite lists to those
+intended (\textit{adoptilp} in list AB, \textit{adoptish} in list BA); it was
+coded according to the string presented. Nonword trials were included only if
+the response was correct and fell within the response-time criteria used for
+the behavioural analysis. % CHECK: state the RT criteria (the RT file spans 295-994 ms)
+Accuracy was not available for words, so all artefact-free word trials were
+analysed. % CHECK: add word accuracy if it can be recovered from the logs
+
+\paragraph{Mixed-effects models.}
+Single-trial amplitudes were analysed with linear mixed-effects models in R using
+\texttt{lme4} \citep{batesFittingLinearMixedeffects2015} % CHECK citation key
+and \texttt{lmerTest} \citep{kuznetsovaLmerTestPackageTests2017}, with
+Satterthwaite degrees of freedom. Item properties entered as continuous
+predictors: log base frequency, log family size, log whole-word frequency and
+word length, each standardised across items. Two-level factors were coded
+$-0.5$/$+0.5$ (complexity: simple/complex; window: N250/N400). OS and LP entered
+as continuous predictors.
+
+Three models tested the hypotheses. For words, separate models were fitted to
+each window. The N250 model tested whether OS modulates the base frequency effect
+(Base Frequency $\times$ OS), with LP, family size, whole-word frequency and
+length as covariates. The N400 model tested whether LP modulates the family size
+effect (Family Size $\times$ LP), with OS, base frequency, whole-word frequency
+and length as covariates. For nonwords, both windows entered a single model,
+Complexity $\times$ Window $\times$ (OS $+$ LP), with log base frequency and log
+family size (each by window) as covariates. The Complexity $\times$ OS $\times$
+Window interaction tests whether OS modulates the complexity effect more at the
+N250 than at the N400.
+
+All models included crossed random effects for participants and items. Each model
+began with by-participant and by-item random slopes for the predictors of
+interest; terms were removed when the model was singular or did not converge,
+until a model converged cleanly \citep{matuschekBalancingTypeError2017}. % CHECK citation key
+The final structures were $(1 \mid \text{participant}) + (1 \mid \text{word})$
+for the N400 word model; uncorrelated by-participant intercepts and base
+frequency slopes, with no word term, for the N250 word model (the variance
+between words was estimated at zero); and uncorrelated by-participant intercepts
+and complexity and window slopes with uncorrelated by-item intercepts and
+complexity slopes for the nonword model. Interactions were followed up with
+\texttt{emmeans} \citep{lenthEmmeansEstimatedMarginal2023} % CHECK citation key
+by estimating the item effect at the mean of the moderator and at $\pm 1\,SD$.
+Effect sizes ($\eta^2_p$) were computed from $t$ and its degrees of freedom and
+are reported for significant effects.
+
+Because the words were selected in small and large family size groups, and high
+and low base frequency groups, the word models were also run with these groups
+in place of the continuous measures. Continuous measures were treated as primary
+because dichotomising a continuous variable discards information and reduces
+power \citep{maccallumPracticeDichotomizationQuantitative2002}. % CHECK citation key
+
+\paragraph{Reliability.}
+To assess whether participants' effects could be measured reliably enough to
+support individual-difference analyses, split-half reliability was estimated
+for each participant's mean amplitude and for each participant's experimental
+effects (complex $-$ simple for nonwords; large $-$ small family size and high
+$-$ low base frequency for words), separately for each window
+\citep{parsonsPsychologicalScienceNeeds2019}. % CHECK citation key
+Each participant's trials were split at random into two halves within each
+condition, the effect was computed in each half, the two halves were correlated
+across participants and the correlation was corrected with the Spearman--Brown
+formula. This was repeated 2,000 times; the median and the 2.5th and 97.5th
+percentiles across splits are reported.
+
+\paragraph{Supplementary analyses.}
+To check that the ROI did not miss effects with a different scalp distribution,
+the analyses were repeated over a $3 \times 3$ grid of electrodes (F3, Fz, F4,
+C3, Cz, C4, P3, Pz, P4) with Laterality and Anteriority as factors, following
+\citet{yumNeuralCorrelatesCrosslinguistic2014}. % CHECK citation and that this is the right grid reference
+These analyses are reported in the Supplementary Material.
+
+% =============================================================================
+\section{Results}
+
+\subsection{Data retained}
+After exclusions, 60 participants contributed on average 93.4 of 99 word trials
+per window (range 44--99) and 65.1 nonword trials (range 13--89). Fewer complex
+than simple nonword trials were retained (mean 28.1 vs.\ 37.1 per participant).
+% CHECK: one participant retained 13 nonword trials (2 complex). Decide whether a
+% minimum trial count should apply.
+
+\subsection{Reliability}
+Participants' mean amplitudes were measured reliably in both windows
+(Table~\ref{tab:reliability}). Their experimental effects were not: split-half
+reliability was close to or below zero for the complexity effect, the family size
+effect and the base frequency effect in both windows. Negative values arise when
+the variation between participants' effects is smaller than the variation expected
+from measurement error alone, and indicate that the effects carry no reliable
+individual differences.
+
+\begin{table}[htbp]
+\centering
+\caption{Split-half reliability (Spearman--Brown corrected) in the ROI}
+\label{tab:reliability}
+\begin{tabular}{llcc}
+\toprule
+ & & \multicolumn{2}{c}{Reliability [2.5th, 97.5th percentile]} \\
+\cmidrule(lr){3-4}
+Stimuli & Measure & N400 & N250 \\
+\midrule
+Words    & Mean amplitude        & .88 [.83, .92]      & .85 [.78, .90] \\
+         & Family size effect    & .14 [$-$.31, .44]   & .17 [$-$.30, .46] \\
+         & Base frequency effect & $-$.44 [$-$1.11, .08] & $-$.62 [$-$1.44, $-$.05] \\
+Nonwords & Mean amplitude        & .85 [.78, .90]      & .74 [.59, .84] \\
+         & Complexity effect     & $-$.50 [$-$1.23, .03] & $-$.10 [$-$.74, .30] \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.9\linewidth}\footnotesize
+\textit{Note.} Values are medians across 2,000 random splits; brackets give the
+2.5th and 97.5th percentiles across splits.
+\end{minipage}
+\end{table}
+
+\subsection{Words}
+
+\paragraph{N400: family size and Language Proficiency.}
+Words with larger families elicited more positive N400 amplitudes, $b = 0.34$\,$\mu$V
+per $SD$ of log family size, 95\% CI [0.09, 0.59], $t(94.6) = 2.69$, $p = .008$,
+$\eta^2_p = .07$. LP did not modulate this effect, $b = -0.02$, 95\% CI
+[$-0.20$, 0.16], $t(5451.7) = -0.21$, $p = .834$ (Table~\ref{tab:words}). The
+family size effect was similar at low LP ($-1\,SD$: 0.37\,$\mu$V, $p = .035$)
+and high LP ($+1\,SD$: 0.32\,$\mu$V, $p = .068$). Per $SD$ of LP, the 95\% CI
+for the interaction was $-0.25$ to $0.20$\,$\mu$V.
+
+Higher-frequency words also elicited more positive N400 amplitudes, $b = 0.41$,
+95\% CI [0.14, 0.69], $t(94.0) = 3.01$, $p = .003$, $\eta^2_p = .09$, and
+participants with higher OS showed more positive N400 amplitudes overall,
+$b = 0.97$ per unit OS, 95\% CI [0.24, 1.69], $t(57.3) = 2.67$, $p = .010$,
+$\eta^2_p = .11$. Base frequency, length and LP had no effect ($ps \geq .70$).
+
+With family size coded as small versus large, the family size effect was in the
+same direction but not significant, $b = 0.51$\,$\mu$V, 95\% CI [$-0.02$, 1.05],
+$t(45.5) = 1.93$, $p = .060$; the interaction with LP remained null, $p = .922$.
+
+\paragraph{N250: base frequency and Orthographic Sensitivity.}
+Base frequency had no effect at the N250, $b = -0.10$, 95\% CI [$-0.37$, 0.16],
+$t(86.7) = -0.78$, $p = .436$, and OS did not modulate it, $b = 0.06$, 95\% CI
+[$-0.20$, 0.32], $t(55.2) = 0.44$, $p = .662$ (Table~\ref{tab:words}). The base
+frequency effect was near zero at low OS ($-0.16$\,$\mu$V, $p = .380$) and high
+OS ($-0.05$\,$\mu$V, $p = .779$). Per $SD$ of OS, the 95\% CI for the
+interaction was $-0.19$ to $0.29$\,$\mu$V. The high versus low coding gave the
+same result, interaction $p = .849$.
+
+Family size, a covariate in this model, was associated with more positive N250
+amplitudes, $b = 0.28$, 95\% CI [0.05, 0.51], $t(5488.4) = 2.36$, $p = .018$,
+$\eta^2_p < .01$. % CHECK: df is large because the word variance was zero and the word term was dropped
+No other predictor was significant ($ps \geq .16$).
+
+\begin{table}[htbp]
+\centering
+\caption{Single-trial models for words (ROI)}
+\label{tab:words}
+\begin{tabular}{lrrrr@{\hspace{2em}}lrrrr}
+\toprule
+\multicolumn{5}{c}{N400} & \multicolumn{5}{c}{N250} \\
+\cmidrule(lr){1-5}\cmidrule(lr){6-10}
+Term & $b$ & $SE$ & $t$ & $p$ & Term & $b$ & $SE$ & $t$ & $p$ \\
+\midrule
+Family size (FS)  &  0.34 & 0.13 &  2.69 & .008 & Base frequency (BF) & $-$0.10 & 0.13 & $-$0.78 & .436 \\
+LP                & $-$0.03 & 0.26 & $-$0.12 & .905 & OS                  &  0.16 & 0.34 &  0.49 & .628 \\
+FS $\times$ LP    & $-$0.02 & 0.09 & $-$0.21 & .834 & BF $\times$ OS      &  0.06 & 0.13 &  0.44 & .662 \\
+OS                &  0.97 & 0.36 &  2.67 & .010 & LP                  & $-$0.14 & 0.25 & $-$0.58 & .567 \\
+Base frequency    & $-$0.01 & 0.14 & $-$0.04 & .968 & Family size         &  0.28 & 0.12 &  2.36 & .018 \\
+Word frequency    &  0.41 & 0.14 &  3.01 & .003 & Word frequency      &  0.09 & 0.13 &  0.72 & .474 \\
+Length            &  0.05 & 0.13 &  0.38 & .704 & Length              & $-$0.17 & 0.12 & $-$1.42 & .157 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.95\linewidth}\footnotesize
+\textit{Note.} Estimates in $\mu$V. Item predictors are standardised across words;
+OS and LP are component scores ($SD_{\text{OS}} = 0.93$, $SD_{\text{LP}} = 1.27$).
+Degrees of freedom (Satterthwaite) are given in the text.
+\end{minipage}
+\end{table}
+
+\subsection{Nonwords}
+Complex and simple nonwords did not differ at the N250, $-0.02$\,$\mu$V, 95\% CI
+[$-0.72$, 0.67], $t(146) = -0.06$, $p = .949$, or at the N400, 0.17\,$\mu$V, 95\%
+CI [$-0.53$, 0.86], $t(146) = 0.48$, $p = .632$. OS did not modulate the
+complexity effect differently in the two windows, Complexity $\times$ OS $\times$
+Window, $b = 0.22$, 95\% CI [$-0.65$, 1.08], $t(7470.5) = 0.49$, $p = .623$
+(Table~\ref{tab:nonwords}), and did not modulate it in either window (N250:
+$b = -0.15$, 95\% CI [$-0.77$, 0.48], $t(184) = -0.46$, $p = .646$; N400:
+$b = 0.07$, 95\% CI [$-0.55$, 0.70], $t(184) = 0.22$, $p = .823$). LP did not
+modulate the complexity effect either ($ps \geq .75$).
+
+The only effect involving OS was a Window $\times$ OS interaction: participants
+with higher OS showed a larger positive shift in amplitude from the N250 to the
+N400 window, $b = 0.75$, 95\% CI [0.01, 1.49], $t(59.2) = 2.02$, $p = .047$,
+$\eta^2_p = .06$. This effect is close to the significance threshold and does
+not involve complexity.
+
+\begin{table}[htbp]
+\centering
+\caption{Single-trial model for nonwords (ROI)}
+\label{tab:nonwords}
+\begin{tabular}{lrrrrr}
+\toprule
+Term & $b$ & $SE$ & $df$ & $t$ & $p$ \\
+\midrule
+Complexity (C)                    &  0.07 & 0.29 &   67.1 &  0.25 & .805 \\
+Window (W)                        &  0.66 & 0.34 &   60.3 &  1.93 & .058 \\
+OS                                &  0.55 & 0.33 &   58.4 &  1.67 & .101 \\
+LP                                &  0.02 & 0.25 &   61.3 &  0.07 & .945 \\
+C $\times$ W                      &  0.16 & 0.41 & 7477.4 &  0.40 & .691 \\
+C $\times$ OS                     & $-$0.04 & 0.23 &   48.8 & $-$0.16 & .870 \\
+C $\times$ LP                     &  0.02 & 0.18 &   54.8 &  0.11 & .912 \\
+W $\times$ OS                     &  0.75 & 0.37 &   59.2 &  2.02 & .047 \\
+W $\times$ LP                     &  0.08 & 0.28 &   64.8 &  0.29 & .770 \\
+C $\times$ W $\times$ OS          &  0.22 & 0.44 & 7470.5 &  0.49 & .623 \\
+C $\times$ W $\times$ LP          &  0.11 & 0.34 & 7490.3 &  0.31 & .755 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.75\linewidth}\footnotesize
+\textit{Note.} Estimates in $\mu$V. Complexity and Window coded $-0.5$/$+0.5$
+(simple/complex; N250/N400). Log base frequency and log family size (and their
+interactions with Window) were included as covariates and were not significant
+($ps \geq .55$).
+\end{minipage}
+\end{table}
+
+\subsection{Supplementary grid analyses}
+Over the $3 \times 3$ grid, no term combining complexity with OS was significant,
+alone or with Window, Laterality or Anteriority ($ps \geq .14$). Two scalp
+interactions reached significance, Complexity $\times$ Laterality,
+$F(2, 61713) = 3.42$, $p = .033$, and Family Size $\times$ Anteriority,
+$F(2, 88668) = 3.16$, $p = .043$, but the effect was not significant at any level
+of the scalp factor in either case. Full results are in the Supplementary Material.
+% CHECK: these supplementary models used the nine grid electrodes on each trial
+% (not the ROI) and the two-group coding for words; describe them fully in the Supplement.
