@@ -1,0 +1,439 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs,longtable,amsmath}
+\usepackage[T1]{fontenc}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\title{Supplementary Material}
+\date{}
+\begin{document}
+\maketitle
+
+% All statistics in this document are from the verified runs of 11 Dec 2026
+% (N = 56): m21_ldt_single_trial_roi.R (Tables S4) and
+% m21_ldt_single_trial_scalp.R (Tables S5--S7).
+
+\section{Stimuli}
+
+\paragraph{Nonwords.}
+Table~\ref{tab:s_nonwords} lists the 100 bases used to build the experimental nonwords. Each base appeared in a complex form (base + suffix) in one list and in a simple form (base + pseudo-suffix) in the other, so each participant saw each base once. The pseudo-suffix for each suffix was fixed and differed from it by one letter. Bases were selected in small and large family size groups (25 per group in each form in each list) and were also classified as high or low in base frequency. In the nonwords, the two classifications are associated: 37 bases are large-family and high-frequency, 36 small-family and low-frequency, 14 small-family and high-frequency, and 13 large-family and low-frequency. Log base frequency and log family size were therefore entered together as continuous covariates in all nonword models.
+
+Four items were excluded from all analyses (marked in the table): \textit{trueness} and \textit{boil} are existing English words; \textit{ime} was presented in place of \textit{northime}; and \textit{adopt} was presented as \textit{adoptish} in both lists, so it has no simple form. The remaining form of each of \textit{true}, \textit{boil} and \textit{north} was retained.
+
+\paragraph{Words.}
+Table~\ref{tab:s_words} lists the 100 words, which were selected in small and large family size groups crossed with high and low base frequency groups (24--26 words per cell). \textit{Design} was excluded from all analyses because it is not suffixed, leaving 99 words.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llllrlrll}
+\caption{Experimental nonwords}\label{tab:s_nonwords}\\
+\toprule
+Base & Complex & Simple & Suffixes & FS & FS group & BF & BF group & List$^{e}$ \\
+\midrule
+\endfirsthead
+\multicolumn{9}{l}{\textit{Table~\ref{tab:s_nonwords} continued}}\\
+\toprule
+Base & Complex & Simple & Suffixes & FS & FS group & BF & BF group & List$^{e}$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textit{critic} & \textit{criticance} & \textit{criticange} & -ance / -ange & 11 & Large & 2720 & High & BA \\
+\textit{happen} & \textit{happenance} & \textit{happenange} & -ance / -ange & 3 & Small & 6982 & High & AB \\
+\textit{melt} & \textit{meltance} & \textit{meltange} & -ance / -ange & 5 & Small & 429 & Low & AB \\
+\textit{pray} & \textit{prayance} & \textit{prayange} & -ance / -ange & 9 & Large & 1055 & High & BA \\
+\textit{stir} & \textit{stirance} & \textit{stirange} & -ance / -ange & 12 & Large & 841 & High & AB \\
+\textit{thrill} & \textit{thrillance} & \textit{thrillange} & -ance / -ange & 4 & Small & 307 & Low & BA \\
+\textit{band} & \textit{bandary} & \textit{bandady} & -ary / -ady & 26 & Large & 981 & High & BA \\
+\textit{bog} & \textit{bogary} & \textit{bogady} & -ary / -ady & 12 & Large & 259 & Low & BA \\
+\textit{lid} & \textit{lidary} & \textit{lidady} & -ary / -ady & 3 & Small & 523 & Low & AB \\
+\textit{medical} & \textit{medicalary} & \textit{medicalady} & -ary / -ady & 3 & Small & 1323 & High & BA \\
+\textit{tilt} & \textit{tiltary} & \textit{tiltady} & -ary / -ady & 3 & Small & 328 & Low & BA \\
+\textit{trip} & \textit{tripary} & \textit{tripady} & -ary / -ady & 9 & Large & 1382 & High & AB \\
+\textit{beg} & \textit{begence} & \textit{begenge} & -ence / -enge & 8 & Large & 604 & Low & BA \\
+\textit{eject} & \textit{ejectence} & \textit{ejectenge} & -ence / -enge & 5 & Small & 66 & Low & AB \\
+\textit{flit} & \textit{flitence} & \textit{flitenge} & -ence / -enge & 11 & Large & 599 & Low & AB \\
+\textit{height} & \textit{heightence} & \textit{heightenge} & -ence / -enge & 2 & Small & 912 & High & AB \\
+\textit{pick} & \textit{pickence} & \textit{pickenge} & -ence / -enge & 20 & Large & 3385 & High & BA \\
+\textit{rip} & \textit{ripence} & \textit{ripenge} & -ence / -enge & 8 & Large & 471 & Low & AB \\
+\textit{beer} & \textit{beerer} & \textit{beerel} & -er / -el & 2 & Small & 853 & High & AB \\
+\textit{blood} & \textit{blooder} & \textit{bloodel} & -er / -el & 53 & Large & 3988 & High & BA \\
+\textit{branch} & \textit{brancher} & \textit{branchel} & -er / -el & 3 & Small & 1692 & High & AB \\
+\textit{fig} & \textit{figer} & \textit{figel} & -er / -el & 3 & Small & 196 & Low & AB \\
+\textit{sheet} & \textit{sheeter} & \textit{sheetel} & -er / -el & 14 & Large & 1009 & High & AB \\
+\textit{socket} & \textit{socketer} & \textit{socketel} & -er / -el & 1 & Small & 143 & Low & BA \\
+\textit{valid} & \textit{valider} & \textit{validel} & -er / -el & 13 & Large & 618 & Low & BA \\
+\textit{fan} & \textit{fanful} & \textit{fanfil} & -ful / -fil & 4 & Small & 473 & Low & AB \\
+\textit{gas} & \textit{gasful} & \textit{gasfil} & -ful / -fil & 33 & Large & 1501 & High & AB \\
+\textit{gum} & \textit{gumful} & \textit{gumfil} & -ful / -fil & 2 & Small & 57 & Low & BA \\
+\textit{smooth} & \textit{smoothful} & \textit{smoothfil} & -ful / -fil & 12 & Large & 1042 & High & BA \\
+\textit{tax} & \textit{taxful} & \textit{taxfil} & -ful / -fil & 14 & Large & 2763 & High & BA \\
+\textit{zoom} & \textit{zoomful} & \textit{zoomfil} & -ful / -fil & 2 & Small & 34 & Low & BA \\
+\textit{aid} & \textit{aidic} & \textit{aidig} & -ic / -ig & 4 & Small & 1159 & High & BA \\
+\textit{altar} & \textit{altaric} & \textit{altarig} & -ic / -ig & 2 & Small & 403 & Low & AB \\
+\textit{bind} & \textit{bindic} & \textit{bindig} & -ic / -ig & 14 & Large & 451 & Low & AB \\
+\textit{habit} & \textit{habitic} & \textit{habitig} & -ic / -ig & 16 & Large & 2066 & High & BA \\
+\textit{heir} & \textit{heiric} & \textit{heirig} & -ic / -ig & 3 & Small & 211 & Low & BA \\
+\textit{weld} & \textit{weldic} & \textit{weldig} & -ic / -ig & 3 & Small & 129 & Low & AB \\
+\textit{adopt} & \textit{adoptish}$^{a}$ & ---$^{a}$ & -ish / -ith & 4 & Small & 1205 & High & AB \\
+\textit{angel} & \textit{angelish} & \textit{angelith} & -ish / -ith & 17 & Large & 652 & Low & AB \\
+\textit{bean} & \textit{beanish} & \textit{beanith} & -ish / -ith & 9 & Large & 425 & Low & BA \\
+\textit{debt} & \textit{debtish} & \textit{debtith} & -ish / -ith & 4 & Small & 656 & Low & AB \\
+\textit{null} & \textit{nullish} & \textit{nullith} & -ish / -ith & 4 & Small & 45 & Low & BA \\
+\textit{wig} & \textit{wigish} & \textit{wigith} & -ish / -ith & 8 & Large & 262 & Low & BA \\
+\textit{witch} & \textit{witchish} & \textit{witchith} & -ish / -ith & 11 & Large & 890 & High & BA \\
+\textit{ant} & \textit{antism} & \textit{antilm} & -ism / -ilm & 1 & Small & 206 & Low & AB \\
+\textit{arid} & \textit{aridism} & \textit{aridilm} & -ism / -ilm & 3 & Small & 100 & Low & AB \\
+\textit{elbow} & \textit{elbowism} & \textit{elbowilm} & -ism / -ilm & 18 & Large & 1756 & High & BA \\
+\textit{fiend} & \textit{fiendism} & \textit{fiendilm} & -ism / -ilm & 4 & Small & 53 & Low & AB \\
+\textit{ink} & \textit{inkism} & \textit{inkilm} & -ism / -ilm & 12 & Large & 290 & Low & AB \\
+\textit{king} & \textit{kingism} & \textit{kingilm} & -ism / -ilm & 11 & Large & 2275 & High & AB \\
+\textit{bear} & \textit{bearist} & \textit{bearilt} & -ist / -ilt & 30 & Large & 2626 & High & BA \\
+\textit{ear} & \textit{earist} & \textit{earilt} & -ist / -ilt & 16 & Large & 1711 & Low & BA \\
+\textit{elm} & \textit{elmist} & \textit{elmilt} & -ist / -ilt & 2 & Small & 175 & Low & AB \\
+\textit{grow} & \textit{growist} & \textit{growilt} & -ist / -ilt & 14 & Large & 8545 & High & BA \\
+\textit{ill} & \textit{illist} & \textit{illilt} & -ist / -ilt & 27 & Large & 2375 & High & AB \\
+\textit{urn} & \textit{urnist} & \textit{urnilt} & -ist / -ilt & 2 & Small & 68 & Low & BA \\
+\textit{yield} & \textit{yieldist} & \textit{yieldilt} & -ist / -ilt & 4 & Small & 613 & Low & BA \\
+\textit{break} & \textit{breakity} & \textit{breakidy} & -ity / -idy & 43 & Large & 6366 & High & AB \\
+\textit{cold} & \textit{coldity} & \textit{coldidy} & -ity / -idy & 14 & Large & 3585 & High & AB \\
+\textit{curt} & \textit{curtity} & \textit{curtidy} & -ity / -idy & 3 & Small & 88 & Low & AB \\
+\textit{dumb} & \textit{dumbity} & \textit{dumbidy} & -ity / -idy & 6 & Small & 244 & Low & AB \\
+\textit{poor} & \textit{poority} & \textit{pooridy} & -ity / -idy & 11 & Large & 4350 & High & BA \\
+\textit{wink} & \textit{winkity} & \textit{winkidy} & -ity / -idy & 4 & Small & 216 & Low & BA \\
+\textit{fever} & \textit{feverize} & \textit{feverime} & -ize / -ime & 4 & Small & 594 & Low & BA \\
+\textit{mouth} & \textit{mouthize} & \textit{mouthime} & -ize / -ime & 18 & Large & 2866 & High & AB \\
+\textit{north} & \textit{northize} & \textit{ime}$^{c}$ & -ize / -ime & 30 & Large & 2541 & High & AB \\
+\textit{pill} & \textit{pillize} & \textit{pillime} & -ize / -ime & 5 & Small & 537 & Low & AB \\
+\textit{ramp} & \textit{rampize} & \textit{rampime} & -ize / -ime & 1 & Small & 95 & Low & BA \\
+\textit{treason} & \textit{treasonize} & \textit{treasonime} & -ize / -ime & 4 & Small & 138 & Low & AB \\
+\textit{advertise} & \textit{advertisely} & \textit{advertisela} & -ly / -la & 4 & Small & 4.76 & Low & BA \\
+\textit{agree} & \textit{agreely} & \textit{agreela} & -ly / -la & 9 & Large & 4745 & High & AB \\
+\textit{jaw} & \textit{jawly} & \textit{jawla} & -ly / -la & 7 & Small & 414 & Low & BA \\
+\textit{mud} & \textit{mudly} & \textit{mudla} & -ly / -la & 16 & Large & 912 & High & AB \\
+\textit{nut} & \textit{nutly} & \textit{nutla} & -ly / -la & 31 & Large & 946 & High & BA \\
+\textit{tower} & \textit{towerly} & \textit{towerla} & -ly / -la & 9 & Large & 1180 & High & BA \\
+\textit{acre} & \textit{acrement} & \textit{acremant} & -ment / -mant & 3 & Small & 708 & High & BA \\
+\textit{add} & \textit{addment} & \textit{addmant} & -ment / -mant & 10 & Large & 5883 & High & AB \\
+\textit{oppose} & \textit{opposement} & \textit{opposemant} & -ment / -mant & 1 & Small & 994 & High & BA \\
+\textit{pass} & \textit{passment} & \textit{passmant} & -ment / -mant & 43 & Large & 10035 & High & AB \\
+\textit{prince} & \textit{princement} & \textit{princemant} & -ment / -mant & 4 & Small & 910 & High & AB \\
+\textit{shoot} & \textit{shootment} & \textit{shootmant} & -ment / -mant & 23 & Large & 1828 & High & BA \\
+\textit{employ} & \textit{employness} & \textit{employnels} & -ness / -nels & 12 & Large & 4622 & High & AB \\
+\textit{free} & \textit{freeness} & \textit{freenels} & -ness / -nels & 88 & Large & 7277 & High & AB \\
+\textit{long} & \textit{longness} & \textit{longnels} & -ness / -nels & 59 & Large & 19076 & High & BA \\
+\textit{next} & \textit{nextness} & \textit{nextnels} & -ness / -nels & 4 & Small & 7415 & High & BA \\
+\textit{scheme} & \textit{schemeness} & \textit{schemenels} & -ness / -nels & 3 & Small & 1619 & High & BA \\
+\textit{true} & \textit{trueness}$^{b}$ & \textit{truenels} & -ness / -nels & 6 & Small & 6 & Low & AB \\
+\textit{bask} & \textit{baskory} & \textit{baskody} & -ory / -ody & 1 & Small & 68 & Low & BA \\
+\textit{dig} & \textit{digory} & \textit{digody} & -ory / -ody & 3 & Small & 777 & High & BA \\
+\textit{dress} & \textit{dressory} & \textit{dressody} & -ory / -ody & 33 & Large & 3885 & High & BA \\
+\textit{flip} & \textit{flipory} & \textit{flipody} & -ory / -ody & 10 & Large & 184 & Low & AB \\
+\textit{pitch} & \textit{pitchory} & \textit{pitchody} & -ory / -ody & 10 & Large & 610 & Low & AB \\
+\textit{warn} & \textit{warnory} & \textit{warnody} & -ory / -ody & 5 & Small & 1697 & High & BA \\
+\textit{yank} & \textit{yankory} & \textit{yankody} & -ory / -ody & 2 & Small & 51 & Low & AB \\
+\textit{boil} & \textit{boilous} & \textit{boil}$^{b}$ & -ous / -oes & 13 & Large & 1102 & High & AB \\
+\textit{bolt} & \textit{boltous} & \textit{boltoes} & -ous / -oes & 6 & Small & 348 & Low & BA \\
+\textit{class} & \textit{classous} & \textit{classoes} & -ous / -oes & 29 & Large & 6216 & High & BA \\
+\textit{fellow} & \textit{fellowous} & \textit{fellowoes} & -ous / -oes & 11 & Large & 1324 & High & AB \\
+\textit{helmet} & \textit{helmetous} & \textit{helmetoes} & -ous / -oes & 6 & Small & 242 & Low & BA \\
+\textit{humid} & \textit{humidous} & \textit{humidoes} & -ous / -oes & 4 & Small & 92 & Low & AB \\
+\end{longtable}
+}
+\vspace{-6pt}
+{\footnotesize\textit{Note.} FS = morphological family size; BF = base frequency (CELEX). Suffixes: real suffix / pseudo-suffix. $^{e}$List in which the complex form was presented; the simple form was presented in the other list. Excluded items: $^{a}$presented as \textit{adoptish} in both lists (base excluded); $^{b}$existing English word (this item excluded); $^{c}$presented as \textit{ime} (this item excluded).\par}
+\bigskip
+
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lllrlrlrr}
+\caption{Words}\label{tab:s_words}\\
+\toprule
+Word & Base & Suffix & FS & FS group & BF & BF group & WF & Length \\
+\midrule
+\endfirsthead
+\multicolumn{9}{l}{\textit{Table~\ref{tab:s_words} continued}}\\
+\toprule
+Word & Base & Suffix & FS & FS group & BF & BF group & WF & Length \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textit{amazement} & \textit{amaze} & -ment & 4 & Small & 878 & Low & 10.59 & 9 \\
+\textit{amusement} & \textit{amuse} & -ment & 3 & Small & 857 & Low & 10.59 & 9 \\
+\textit{angelic} & \textit{angel} & -ic & 7 & Small & 567 & Low & 2.08 & 7 \\
+\textit{bearded} & \textit{beard} & -ed & 7 & Small & 578 & Low & 7.32 & 7 \\
+\textit{boldness} & \textit{bold} & -ness & 7 & Small & 379 & Low & 1.84 & 8 \\
+\textit{bossy} & \textit{boss} & -y & 6 & Small & 551 & Low & 1.90 & 5 \\
+\textit{chilly} & \textit{chill} & -y & 7 & Small & 488 & Low & 5.47 & 6 \\
+\textit{densely} & \textit{dense} & -ly & 7 & Small & 655 & Low & 2.56 & 7 \\
+\textit{detectable} & \textit{detect} & -able & 7 & Small & 982 & Low & 1.61 & 10 \\
+\textit{dietary} & \textit{diet} & -ary & 6 & Small & 1181 & Low & 6.07 & 7 \\
+\textit{dullness} & \textit{dull} & -ness & 5 & Small & 703 & Low & 1.43 & 8 \\
+\textit{grimly} & \textit{grim} & -ly & 6 & Small & 552 & Low & 7.44 & 6 \\
+\textit{harmless} & \textit{harm} & -less & 7 & Small & 1101 & Low & 14.34 & 8 \\
+\textit{jailer} & \textit{jail} & -er & 5 & Small & 678 & Low & 1.31 & 6 \\
+\textit{lender} & \textit{lend} & -er & 3 & Small & 505 & Low & 0.42 & 6 \\
+\textit{magical} & \textit{magic} & -al & 5 & Small & 1014 & Low & 13.33 & 7 \\
+\textit{mildness} & \textit{mild} & -ness & 4 & Small & 676 & Low & 0.83 & 8 \\
+\textit{mossy} & \textit{moss} & -y & 3 & Small & 149 & Low & 0.71 & 5 \\
+\textit{neatly} & \textit{neat} & -ly & 3 & Small & 924 & Low & 21.71 & 6 \\
+\textit{peaking} & \textit{peak} & -ing & 6 & Small & 546 & Low & 0.18 & 7 \\
+\textit{raider} & \textit{raid} & -er & 4 & Small & 505 & Low & 1.25 & 6 \\
+\textit{thruster} & \textit{thrust} & -er & 4 & Small & 584 & Low & 0.18 & 8 \\
+\textit{toaster} & \textit{toast} & -er & 6 & Small & 339 & Low & 0.65 & 7 \\
+\textit{tossing} & \textit{toss} & -ing & 5 & Small & 407 & Low & 5.00 & 7 \\
+\textit{tutoring} & \textit{tutor} & -ing & 5 & Small & 499 & Low & 0.24 & 8 \\
+\textit{widowed} & \textit{widow} & -ed & 5 & Small & 499 & Low & 3.27 & 7 \\
+\textit{allowance} & \textit{allow} & -ance & 5 & Small & 5014 & High & 18.44 & 9 \\
+\textit{attacker} & \textit{attack} & -er & 6 & Small & 3385 & High & 5.95 & 8 \\
+\textit{avoidable} & \textit{avoid} & -able & 5 & Small & 2172 & High & 1.19 & 9 \\
+\textit{awareness} & \textit{aware} & -ness & 4 & Small & 2391 & High & 25.46 & 9 \\
+\textit{buyer} & \textit{buy} & -er & 3 & Small & 4386 & High & 4.05 & 5 \\
+\textit{campaigner} & \textit{campaign} & -er & 3 & Small & 2003 & High & 1.78 & 10 \\
+\textit{costly} & \textit{cost} & -ly & 6 & Small & 4215 & High & 11.36 & 6 \\
+\textit{design}$^{d}$ & --- & --- & 7 & Small & 3296 & High & 81.62 & 6 \\
+\textit{destroyer} & \textit{destroy} & -er & 3 & Small & 1906 & High & 3.93 & 9 \\
+\textit{effortless} & \textit{effort} & -less & 4 & Small & 2456 & High & 1.90 & 10 \\
+\textit{enjoyment} & \textit{enjoy} & -ment & 4 & Small & 2771 & High & 11.84 & 9 \\
+\textit{guilty} & \textit{guilt} & -y & 7 & Small & 1576 & High & 51.46 & 6 \\
+\textit{hugely} & \textit{huge} & -ly & 3 & Small & 1918 & High & 2.97 & 6 \\
+\textit{insistent} & \textit{insist} & -ent & 5 & Small & 1631 & High & 4.58 & 9 \\
+\textit{listener} & \textit{listen} & -er & 4 & Small & 3081 & High & 5.00 & 8 \\
+\textit{locally} & \textit{local} & -ly & 7 & Small & 4485 & High & 10.83 & 7 \\
+\textit{noticeable} & \textit{notice} & -able & 6 & Small & 3426 & High & 10.95 & 10 \\
+\textit{planner} & \textit{plan} & -er & 4 & Small & 5475 & High & 2.62 & 7 \\
+\textit{richness} & \textit{rich} & -ness & 7 & Small & 2868 & High & 5.24 & 8 \\
+\textit{risky} & \textit{risk} & -y & 5 & Small & 1827 & High & 5.83 & 5 \\
+\textit{seeker} & \textit{seek} & -er & 7 & Small & 2155 & High & 0.77 & 6 \\
+\textit{singer} & \textit{sing} & -er & 4 & Small & 2186 & High & 6.48 & 6 \\
+\textit{strangeness} & \textit{strange} & -ness & 4 & Small & 2912 & High & 3.63 & 11 \\
+\textit{teacher} & \textit{teach} & -er & 6 & Small & 5662 & High & 71.75 & 7 \\
+\textit{barker} & \textit{bark} & -er & 8 & Large & 387 & Low & 3.81 & 6 \\
+\textit{blindness} & \textit{blind} & -ness & 16 & Large & 1024 & Low & 4.52 & 9 \\
+\textit{bomber} & \textit{bomb} & -er & 24 & Large & 1208 & Low & 2.97 & 6 \\
+\textit{bootless} & \textit{boot} & -less & 19 & Large & 940 & Low & 0.06 & 8 \\
+\textit{cloudless} & \textit{cloud} & -less & 14 & Large & 1181 & Low & 1.43 & 9 \\
+\textit{composer} & \textit{compose} & -er & 13 & Large & 1187 & Low & 6.66 & 8 \\
+\textit{conductor} & \textit{conduct} & -or & 16 & Large & 1084 & Low & 6.72 & 9 \\
+\textit{cooling} & \textit{cool} & -ing & 14 & Large & 1434 & Low & 6.07 & 7 \\
+\textit{creamy} & \textit{cream} & -y & 10 & Large & 792 & Low & 4.34 & 6 \\
+\textit{dampish} & \textit{damp} & -ish & 11 & Large & 621 & Low & 0.24 & 7 \\
+\textit{deafness} & \textit{deaf} & -ness & 9 & Large & 290 & Low & 2.08 & 8 \\
+\textit{editor} & \textit{edit} & -or & 12 & Large & 1298 & Low & 27.55 & 6 \\
+\textit{faithful} & \textit{faith} & -ful & 12 & Large & 1320 & Low & 13.62 & 8 \\
+\textit{flexible} & \textit{flex} & -ible & 16 & Large & 664 & Low & 12.79 & 8 \\
+\textit{guileless} & \textit{guile} & -less & 9 & Large & 61 & Low & 0.42 & 9 \\
+\textit{jumping} & \textit{jump} & -ing & 15 & Large & 1395 & Low & 17.61 & 7 \\
+\textit{kicking} & \textit{kick} & -ing & 15 & Large & 1012 & Low & 13.74 & 7 \\
+\textit{knocker} & \textit{knock} & -er & 15 & Large & 1104 & Low & 1.43 & 7 \\
+\textit{madness} & \textit{mad} & -ness & 10 & Large & 1298 & Low & 13.21 & 7 \\
+\textit{puncher} & \textit{punch} & -er & 17 & Large & 325 & Low & 0.06 & 7 \\
+\textit{sailor} & \textit{sail} & -or & 17 & Large & 740 & Low & 5.89 & 6 \\
+\textit{shameful} & \textit{shame} & -ful & 13 & Large & 993 & Low & 5.59 & 8 \\
+\textit{speller} & \textit{spell} & -er & 10 & Large & 781 & Low & 0.06 & 7 \\
+\textit{swimmer} & \textit{swim} & -er & 11 & Large & 1145 & Low & 2.38 & 7 \\
+\textit{verbal} & \textit{verb} & -al & 22 & Large & 423 & Low & 12.49 & 6 \\
+\textit{weedy} & \textit{weed} & -y & 17 & Large & 729 & Low & 1.19 & 5 \\
+\textit{boneless} & \textit{bone} & -less & 35 & Large & 1490 & High & 0.36 & 8 \\
+\textit{cleaner} & \textit{clean} & -er & 29 & Large & 2854 & High & 9.82 & 7 \\
+\textit{collector} & \textit{collect} & -or & 23 & Large & 3221 & High & 7.26 & 9 \\
+\textit{dancer} & \textit{dance} & -er & 16 & Large & 2003 & High & 6.43 & 6 \\
+\textit{doubtful} & \textit{doubt} & -ful & 8 & Large & 4135 & High & 14.34 & 8 \\
+\textit{dreamer} & \textit{dream} & -er & 19 & Large & 2325 & High & 1.61 & 7 \\
+\textit{dryness} & \textit{dry} & -ness & 19 & Large & 2366 & High & 1.19 & 7 \\
+\textit{excitement} & \textit{excite} & -ment & 9 & Large & 1924 & High & 38.55 & 10 \\
+\textit{feeder} & \textit{feed} & -er & 11 & Large & 2806 & High & 1.13 & 6 \\
+\textit{guarding} & \textit{guard} & -ing & 28 & Large & 2047 & High & 4.88 & 8 \\
+\textit{heater} & \textit{heat} & -er & 15 & Large & 2881 & High & 2.86 & 6 \\
+\textit{hunter} & \textit{hunt} & -er & 18 & Large & 1762 & High & 11.84 & 6 \\
+\textit{laughing} & \textit{laugh} & -ing & 18 & Large & 4181 & High & 44.02 & 8 \\
+\textit{locker} & \textit{lock} & -er & 18 & Large & 1654 & High & 5.29 & 6 \\
+\textit{painter} & \textit{paint} & -er & 17 & Large & 3666 & High & 19.34 & 7 \\
+\textit{parking} & \textit{park} & -ing & 9 & Large & 1945 & High & 14.81 & 7 \\
+\textit{professor} & \textit{profess} & -or & 14 & Large & 3563 & High & 74.96 & 9 \\
+\textit{pusher} & \textit{push} & -er & 17 & Large & 2507 & High & 0.48 & 6 \\
+\textit{quietly} & \textit{quiet} & -ly & 18 & Large & 2691 & High & 57.89 & 7 \\
+\textit{renter} & \textit{rent} & -er & 13 & Large & 1690 & High & 0.12 & 6 \\
+\textit{shapely} & \textit{shape} & -ly & 12 & Large & 1909 & High & 2.56 & 7 \\
+\textit{striker} & \textit{strike} & -er & 17 & Large & 3414 & High & 0.48 & 7 \\
+\textit{stylish} & \textit{style} & -ish & 16 & Large & 2119 & High & 2.32 & 7 \\
+\textit{wrongly} & \textit{wrong} & -ly & 12 & Large & 3532 & High & 6.01 & 7 \\
+\end{longtable}
+}
+\vspace{-6pt}
+{\footnotesize\textit{Note.} FS = morphological family size; BF = base frequency (CELEX); WF = whole-word frequency; Length = number of letters. $^{d}$Excluded (not suffixed).\par}
+\bigskip
+
+% CHECK: confirm the units of WF (frequency per million?) and the CELEX source for BF and FS.
+
+\section{Random-effects structures}
+
+For each model, candidate random-effects structures were fitted in a fixed order, from the maximal structure for the predictors of interest downwards, and the first that was non-singular and produced no convergence warning was retained. Table~\ref{tab:s_re} lists the structure selected for each model. The topographic models (Section~\ref{sec:s_grid}) used fixed structures.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Selected random-effects structures}\label{tab:s_re}
+\begin{tabular}{ll}
+\toprule
+Model & Random effects \\
+\midrule
+Nonwords, accuracy & (1 + Complexity $|$ Participant) + (1 $|$ Item) \\
+Nonwords, log RT & (1 + Complexity $|$ Participant) + (1 + Complexity $|$ Item) \\
+Words, accuracy & (1 $|$ Participant) + (1 $|$ Word) \\
+Words, log RT & (1 $|$ Participant) + (1 $|$ Word) \\
+Words, N250$^{a}$ & (1 $|$ Participant) \\
+Words, N400$^{a}$ & (1 $|$ Participant) + (1 $|$ Word) \\
+Nonwords, ERP & (1 + Complexity + Window $||$ Participant) + (1 + Complexity $||$ Item) \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.9\linewidth}\footnotesize
+\textit{Note.} $|$ = correlated random effects; $||$ = uncorrelated. $^{a}$Same structure for the continuous and group-coded models. In the word N250 models, the variance between words and between participants' base frequency effects was estimated at zero.
+\end{minipage}
+\end{table}
+
+\section{Word ERP models with group coding}
+
+Because the words were selected in small and large family size groups and in high and low base frequency groups, the two word ERP models were refitted with these groups (coded $-0.5$/$+0.5$) in place of the continuous measures (Table~\ref{tab:s_groups}). Whole-word frequency and length remained continuous. The interactions of interest remained null. In the N400 model the family size effect was in the same direction as with the continuous measure but did not reach significance; in the N250 model the family size covariate was significant, as with the continuous measure.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Single-trial ERP models for words with group coding (ROI)}\label{tab:s_groups}
+\begin{tabular}{lrrrrr@{\hspace{1.5em}}lrrrrr}
+\toprule
+\multicolumn{6}{c}{N400: Family Size $\times$ LP} & \multicolumn{6}{c}{N250: Base Frequency $\times$ OS} \\
+\cmidrule(lr){1-6}\cmidrule(lr){7-12}
+Term & $b$ & $SE$ & $df$ & $t$ & $p$ & Term & $b$ & $SE$ & $df$ & $t$ & $p$ \\
+\midrule
+FS group & 0.53 & 0.29 & 93.2 & 1.84 & .068 & BF group & $-$0.09 & 0.26 & 4553.8 & $-$0.34 & .734 \\
+LP & $-$0.01 & 0.28 & 53.3 & $-$0.04 & .971 & OS & 0.34 & 0.37 & 53.4 & 0.93 & .359 \\
+FS group $\times$ LP & $-$0.05 & 0.21 & 4485.0 & $-$0.22 & .827 & BF group $\times$ OS & $-$0.13 & 0.28 & 4552.8 & $-$0.47 & .640 \\
+OS & 1.13 & 0.38 & 53.4 & 3.01 & .004 & LP & $-$0.12 & 0.27 & 53.3 & $-$0.43 & .668 \\
+BF group & 0.07 & 0.30 & 90.9 & 0.25 & .806 & FS group & 0.55 & 0.26 & 4554.4 & 2.16 & .031 \\
+Word frequency & 0.46 & 0.15 & 94.7 & 3.03 & .003 & Word frequency & 0.11 & 0.13 & 4554.6 & 0.84 & .400 \\
+Length & $-$0.00 & 0.15 & 94.8 & $-$0.01 & .993 & Length & $-$0.23 & 0.13 & 4554.0 & $-$1.73 & .084 \\
+\midrule
+\multicolumn{6}{l}{FS group effect at LP $-1\,SD$: 0.59\,$\mu$V, $p = .131$} & \multicolumn{6}{l}{BF group effect at OS $-1\,SD$: 0.03\,$\mu$V, $p = .931$} \\
+\multicolumn{6}{l}{FS group effect at LP $+1\,SD$: 0.48\,$\mu$V, $p = .219$} & \multicolumn{6}{l}{BF group effect at OS $+1\,SD$: $-$0.21\,$\mu$V, $p = .573$} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.95\linewidth}\footnotesize
+\textit{Note.} Estimates in $\mu$V. Group effects are large $-$ small (FS) and high $-$ low (BF). Word frequency and length are standardised across words; OS and LP are component scores ($SD_{\text{OS}} = 0.93$, $SD_{\text{LP}} = 1.26$). Random effects as in Table~\ref{tab:s_re}.
+\end{minipage}
+\end{table}
+
+\section{Topographic analyses}\label{sec:s_grid}
+
+\paragraph{Method.}
+To check that the central--parietal ROI did not miss effects with a different scalp distribution, the analyses were repeated over a $3 \times 3$ grid of electrodes: F3, Fz, F4 (frontal), C3, Cz, C4 (central) and P3, Pz, P4 (parietal), with left, midline and right sites defining Laterality. Each of the nine electrodes on each trial entered the model as a separate observation (correct, artefact-free trials only, as in the main analyses). Laterality and Anteriority were sum-coded three-level factors, and the design variables were crossed with both. As in topographic analyses of averaged ERPs, only terms involving the design variables were examined.
+
+Two random-effects terms were added to the participant and item terms of the main analyses. A by-participant-by-electrode-by-window intercept captures each participant's scalp topography in each window. A by-trial-by-window intercept captures the fact that the nine electrodes on a trial come from the same epoch; without it, they would be treated as nine independent observations. The structures were fixed:
+
+\begin{itemize}
+\item Nonwords: Complexity $\times$ Window $\times$ OS $\times$ Laterality $\times$ Anteriority $+$ Complexity $\times$ Window $\times$ LP $+$ (log base frequency $+$ log family size) $\times$ Window, with random effects (1 + Window $||$ Participant) + (1 + Complexity $||$ Item) + (1 $|$ Participant:Electrode:Window) + (1 $|$ Trial:Window).
+\item Words: Family Size $\times$ Base Frequency $\times$ Window $\times$ Laterality $\times$ Anteriority (group coding) $+$ (word frequency $+$ length) $\times$ Window $+$ (OS $+$ LP) $\times$ Window, with random effects (1 + Family Size + Base Frequency + Window $||$ Participant) + (1 $|$ Word) + (1 $|$ Participant:Electrode:Window) + (1 $|$ Trial:Window).
+\end{itemize}
+
+OS and LP were not crossed with the scalp factors in the word model, so the word topographic analysis checks the group-level effects of family size and base frequency, not their moderation by reading skill. $F$ tests are Type III with Satterthwaite degrees of freedom. Significant interactions with a scalp factor were followed up by estimating the design effect at each level of that factor. Because terms involving the scalp factors are tested against electrode-level variability within trials, their degrees of freedom are large and they should be interpreted cautiously.
+
+\paragraph{Results.}
+For nonwords (Table~\ref{tab:s_grid_nw}), no term combining complexity with OS or LP was significant. Complexity interacted with Laterality, but the complexity effect was not significant at left, midline or right sites (Table~\ref{tab:s_grid_follow}). For words (Table~\ref{tab:s_grid_w}), family size interacted with Anteriority: the family size effect increased from frontal to central and parietal sites and was significant only at parietal sites (Table~\ref{tab:s_grid_follow}). No other term involving family size or base frequency was significant.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Topographic model for nonwords: terms involving complexity}\label{tab:s_grid_nw}
+\begin{tabular}{lrrrr}
+\toprule
+Term & $df_1$ & $df_2$ & $F$ & $p$ \\
+\midrule
+Complexity (C) & 1 & 100.5 & 0.00 & .964 \\
+C $\times$ Window (W) & 1 & 7202.0 & 0.19 & .663 \\
+C $\times$ OS & 1 & 6563.1 & 0.04 & .845 \\
+C $\times$ LP & 1 & 7249.8 & 0.00 & .953 \\
+C $\times$ W $\times$ OS & 1 & 7201.2 & 0.19 & .663 \\
+C $\times$ W $\times$ LP & 1 & 7210.5 & 0.10 & .757 \\
+C $\times$ Laterality (Lat) & 2 & 59052.5 & 3.76 & .023 \\
+C $\times$ Anteriority (Ant) & 2 & 59052.5 & 2.42 & .089 \\
+C $\times$ W $\times$ Lat & 2 & 59052.5 & 0.64 & .525 \\
+C $\times$ W $\times$ Ant & 2 & 59052.5 & 0.36 & .695 \\
+C $\times$ OS $\times$ Lat & 2 & 59042.1 & 1.18 & .307 \\
+C $\times$ OS $\times$ Ant & 2 & 59042.1 & 0.24 & .784 \\
+C $\times$ Lat $\times$ Ant & 4 & 59052.5 & 0.21 & .931 \\
+C $\times$ W $\times$ OS $\times$ Lat & 2 & 59042.1 & 0.03 & .972 \\
+C $\times$ W $\times$ OS $\times$ Ant & 2 & 59042.1 & 0.28 & .755 \\
+C $\times$ W $\times$ Lat $\times$ Ant & 4 & 59052.5 & 0.05 & .995 \\
+C $\times$ OS $\times$ Lat $\times$ Ant & 4 & 59042.1 & 1.74 & .138 \\
+C $\times$ W $\times$ OS $\times$ Lat $\times$ Ant & 4 & 59042.1 & 0.08 & .988 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Topographic model for words: terms involving family size or base frequency}\label{tab:s_grid_w}
+\begin{tabular}{lrrrr}
+\toprule
+Term & $df_1$ & $df_2$ & $F$ & $p$ \\
+\midrule
+Family size (FS) & 1 & 72.0 & 2.53 & .116 \\
+Base frequency (BF) & 1 & 70.4 & 0.00 & .997 \\
+FS $\times$ BF & 1 & 93.7 & 0.39 & .535 \\
+FS $\times$ Window (W) & 1 & 8915.0 & 0.06 & .807 \\
+BF $\times$ W & 1 & 8913.2 & 0.07 & .794 \\
+FS $\times$ BF $\times$ W & 1 & 8912.9 & 0.24 & .624 \\
+FS $\times$ Laterality (Lat) & 2 & 72907.3 & 0.76 & .468 \\
+BF $\times$ Lat & 2 & 72906.3 & 0.44 & .644 \\
+FS $\times$ Anteriority (Ant) & 2 & 72907.3 & 7.53 & $<.001$ \\
+BF $\times$ Ant & 2 & 72906.3 & 0.99 & .371 \\
+FS $\times$ BF $\times$ Lat & 2 & 72899.4 & 0.95 & .386 \\
+FS $\times$ BF $\times$ Ant & 2 & 72899.4 & 1.63 & .196 \\
+FS $\times$ W $\times$ Lat & 2 & 72907.3 & 0.06 & .940 \\
+BF $\times$ W $\times$ Lat & 2 & 72906.3 & 0.10 & .909 \\
+FS $\times$ W $\times$ Ant & 2 & 72907.3 & 0.43 & .650 \\
+BF $\times$ W $\times$ Ant & 2 & 72906.3 & 0.45 & .636 \\
+FS $\times$ Lat $\times$ Ant & 4 & 72907.3 & 0.37 & .831 \\
+BF $\times$ Lat $\times$ Ant & 4 & 72906.3 & 1.37 & .242 \\
+FS $\times$ BF $\times$ W $\times$ Lat & 2 & 72899.4 & 0.72 & .487 \\
+FS $\times$ BF $\times$ W $\times$ Ant & 2 & 72899.4 & 0.46 & .633 \\
+FS $\times$ BF $\times$ Lat $\times$ Ant & 4 & 72899.4 & 0.14 & .967 \\
+FS $\times$ W $\times$ Lat $\times$ Ant & 4 & 72907.3 & 0.06 & .994 \\
+BF $\times$ W $\times$ Lat $\times$ Ant & 4 & 72906.3 & 0.06 & .992 \\
+FS $\times$ BF $\times$ W $\times$ Lat $\times$ Ant & 4 & 72899.4 & 0.09 & .985 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.75\linewidth}\footnotesize
+\textit{Note.} Family size and base frequency in group coding (large $-$ small; high $-$ low).
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Follow-ups of the significant scalp interactions}\label{tab:s_grid_follow}
+\begin{tabular}{llrrrrr}
+\toprule
+Effect & Level & Estimate ($\mu$V) & 95\% CI & $SE$ & $t$ ($df$) & $p$ \\
+\midrule
+Complexity & Left & $-$0.18 & [$-$0.78, 0.42] & 0.30 & $-$0.60 (108) & .553 \\
+(complex $-$ simple) & Midline & 0.04 & [$-$0.57, 0.64] & 0.30 & 0.12 (108) & .901 \\
+ & Right & 0.10 & [$-$0.50, 0.70] & 0.30 & 0.33 (108) & .741 \\
+\midrule
+Family size & Frontal & 0.26 & [$-$0.33, 0.85] & 0.30 & 0.88 (77) & .383 \\
+(large $-$ small) & Central & 0.52 & [$-$0.07, 1.11] & 0.30 & 1.76 (77) & .082 \\
+ & Parietal & 0.61 & [0.02, 1.19] & 0.30 & 2.05 (77) & .044 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{minipage}{0.9\linewidth}\footnotesize
+\textit{Note.} Effects are averaged over window and over the other scalp factor (and, for family size, over base frequency group).
+\end{minipage}
+\end{table}
+
+\end{document}

@@ -1,0 +1,259 @@
+Loading required package: Matrix
+
+Attaching package: 'lmerTest'
+
+The following object is masked from 'package:lme4':
+
+    lmer
+
+The following object is masked from 'package:stats':
+
+    step
+
+Participants: 56  Words: 99  Trials per window: 4612 / 4612 
+SD(OS) = 0.928  SD(LP) = 1.258 
+
+
+====================  N250 base frequency x OS (continuous)  ====================
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + zLogBF | SubjID) + (1 + OS | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + zLogBF | SubjID) + (1 | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + zLogBF || SubjID) + (1 | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 | SubjID) + (1 | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + zLogBF | SubjID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + zLogBF || SubjID) 
+
+Random effects used: (1 | SubjID) 
+ Groups   Name        Std.Dev.
+ SubjID   (Intercept) 2.3355  
+ Residual             8.6105  
+        term estimate    SE     df     t      p
+ (Intercept)   -0.870 0.337   53.1 -2.58 0.0128
+      zLogBF    0.027 0.150 4555.3  0.18 0.8570
+          OS    0.345 0.368   53.4  0.94 0.3530
+          LP   -0.117 0.271   53.3 -0.43 0.6680
+      zLogFS    0.325 0.129 4553.6  2.52 0.0118
+      zLogWF    0.092 0.141 4554.1  0.65 0.5130
+        zLen   -0.221 0.132 4554.1 -1.67 0.0940
+   zLogBF:OS   -0.066 0.145 4554.6 -0.46 0.6470
+
+Effect of zLogBF at OS = -1 SD, mean, +1 SD:
+     OS zLogBF.trend    SE   df lower.CL upper.CL t.ratio p.value
+ -0.928       0.0886 0.197 4555   -0.297    0.474   0.451  0.6522
+  0.000       0.0271 0.150 4555   -0.267    0.322   0.181  0.8566
+  0.928      -0.0343 0.206 4555   -0.439    0.370  -0.166  0.8679
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+
+====================  N250 base frequency x OS (high vs low groups)  ====================
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + bf | SubjID) + (1 + OS | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + bf | SubjID) + (1 | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + bf || SubjID) + (1 | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 | SubjID) + (1 | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + bf | SubjID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + bf || SubjID) 
+
+Random effects used: (1 | SubjID) 
+ Groups   Name        Std.Dev.
+ SubjID   (Intercept) 2.3354  
+ Residual             8.6123  
+        term estimate    SE     df     t      p
+ (Intercept)   -0.869 0.337   53.0 -2.57 0.0129
+          bf   -0.089 0.262 4553.8 -0.34 0.7340
+          OS    0.340 0.368   53.4  0.93 0.3590
+          LP   -0.117 0.271   53.3 -0.43 0.6680
+          fs    0.552 0.256 4554.4  2.16 0.0308
+      zLogWF    0.112 0.133 4554.6  0.84 0.4000
+        zLen   -0.226 0.131 4554.0 -1.73 0.0841
+       bf:OS   -0.130 0.277 4552.8 -0.47 0.6400
+
+Effect of bf at OS = -1 SD, mean, +1 SD:
+OS = -0.928:
+ contrast         estimate    SE   df lower.CL upper.CL t.ratio p.value
+ bf0.5 - (bf-0.5)   0.0313 0.362 4553   -0.679    0.741   0.086  0.9312
+
+OS =  0.000:
+ contrast         estimate    SE   df lower.CL upper.CL t.ratio p.value
+ bf0.5 - (bf-0.5)  -0.0889 0.262 4554   -0.602    0.424  -0.340  0.7338
+
+OS =  0.928:
+ contrast         estimate    SE   df lower.CL upper.CL t.ratio p.value
+ bf0.5 - (bf-0.5)  -0.2091 0.371 4554   -0.936    0.517  -0.564  0.5726
+
+Results are averaged over the levels of: fs 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+
+====================  N400 family size x LP (continuous)  ====================
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + zLogFS | SubjID) + (1 + LP | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + zLogFS | SubjID) + (1 | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + zLogFS || SubjID) + (1 | WordID) 
+
+Random effects used: (1 | SubjID) + (1 | WordID) 
+ Groups   Name        Std.Dev.
+ WordID   (Intercept) 0.62444 
+ SubjID   (Intercept) 2.38464 
+ Residual             8.66432 
+        term estimate    SE     df     t       p
+ (Intercept)    0.787 0.350   55.9  2.25 0.02830
+      zLogFS    0.318 0.145   91.9  2.20 0.03040
+          LP   -0.011 0.276   53.3 -0.04 0.96900
+          OS    1.127 0.375   53.4  3.01 0.00400
+      zLogBF    0.046 0.168   98.8  0.27 0.78400
+      zLogWF    0.448 0.158   93.5  2.83 0.00572
+        zLen    0.008 0.148   95.3  0.05 0.95800
+   zLogFS:LP   -0.024 0.102 4480.1 -0.24 0.81100
+
+Effect of zLogFS at LP = -1 SD, mean, +1 SD:
+    LP zLogFS.trend    SE    df lower.CL upper.CL t.ratio p.value
+ -1.26        0.349 0.193 285.4  -0.0309    0.729   1.808  0.0716
+  0.00        0.318 0.145  91.9   0.0308    0.606   2.199  0.0304
+  1.26        0.288 0.194 289.9  -0.0935    0.669   1.486  0.1385
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+
+====================  N400 family size x LP (small vs large groups)  ====================
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + fs | SubjID) + (1 + LP | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + fs | SubjID) + (1 | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + fs || SubjID) + (1 | WordID) 
+
+Random effects used: (1 | SubjID) + (1 | WordID) 
+ Groups   Name        Std.Dev.
+ WordID   (Intercept) 0.6539  
+ SubjID   (Intercept) 2.3852  
+ Residual             8.6642  
+        term estimate    SE     df     t       p
+ (Intercept)    0.791 0.350   56.2  2.26 0.02780
+          fs    0.534 0.290   93.2  1.84 0.06830
+          LP   -0.010 0.276   53.3 -0.04 0.97100
+          OS    1.128 0.375   53.4  3.01 0.00400
+          bf    0.073 0.297   90.9  0.25 0.80600
+      zLogWF    0.458 0.151   94.7  3.03 0.00311
+        zLen   -0.001 0.148   94.8 -0.01 0.99300
+       fs:LP   -0.045 0.206 4485.0 -0.22 0.82700
+
+Effect of fs at LP = -1 SD, mean, +1 SD:
+LP = -1.26:
+ contrast         estimate    SE    df lower.CL upper.CL t.ratio p.value
+ fs0.5 - (fs-0.5)    0.591 0.390 303.1   -0.178     1.36   1.513  0.1313
+
+LP =  0.00:
+ contrast         estimate    SE    df lower.CL upper.CL t.ratio p.value
+ fs0.5 - (fs-0.5)    0.534 0.289  93.2   -0.041     1.11   1.844  0.0683
+
+LP =  1.26:
+ contrast         estimate    SE    df lower.CL upper.CL t.ratio p.value
+ fs0.5 - (fs-0.5)    0.477 0.387 292.8   -0.285     1.24   1.232  0.2188
+
+Results are averaged over the levels of: bf 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+
+Nonwords: participants 56  items 99  trials per window 3741 / 3741 
+
+
+==================== Nonwords: complexity x OS x window (ROI) ====================
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + cpx * win | SubjID) + (1 + cpx * win | ItemID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + cpx * win || SubjID) + (1 + cpx + win || ItemID) 
+
+Random effects used: (1 + cpx + win || SubjID) + (1 + cpx || ItemID) 
+ Groups   Name        Std.Dev.
+ ItemID   cpx         2.09278 
+ ItemID.1 (Intercept) 0.80461 
+ SubjID   win         2.04526 
+ SubjID.1 cpx         0.44089 
+ SubjID.2 (Intercept) 2.25645 
+ Residual             8.82466 
+        term estimate    SE     df     t      p
+ (Intercept)   -0.472 0.331   60.1 -1.43 0.1590
+         cpx    0.019 0.305   67.6  0.06 0.9500
+         win    0.562 0.345   56.7  1.63 0.1090
+          OS    0.634 0.349   54.6  1.81 0.0753
+          LP    0.000 0.258   55.0  0.00 0.9990
+      zLogBF   -0.084 0.179  109.8 -0.47 0.6410
+      zLogFS   -0.067 0.175  104.3 -0.38 0.7050
+     cpx:win    0.219 0.416 7145.8  0.53 0.5990
+      cpx:OS   -0.081 0.240   48.6 -0.34 0.7370
+      cpx:LP    0.030 0.180   50.7  0.17 0.8680
+      win:OS    0.630 0.376   57.0  1.67 0.0995
+      win:LP    0.152 0.280   59.1  0.54 0.5910
+  win:zLogBF    0.073 0.274 7137.9  0.27 0.7910
+  win:zLogFS   -0.102 0.272 7135.0 -0.37 0.7080
+  cpx:win:OS    0.256 0.453 7144.9  0.56 0.5730
+  cpx:win:LP    0.091 0.343 7154.5  0.26 0.7920
+
+Complexity effect (complex - simple) by window, at mean OS and LP:
+NOTE: Results may be misleading due to involvement in interactions
+win = -0.5:
+ contrast           estimate    SE  df lower.CL upper.CL t.ratio p.value
+ cpx0.5 - (cpx-0.5)  -0.0992 0.368 143   -0.826    0.628  -0.270  0.7879
+
+win =  0.5:
+ contrast           estimate    SE  df lower.CL upper.CL t.ratio p.value
+ cpx0.5 - (cpx-0.5)   0.1377 0.368 143   -0.589    0.865   0.374  0.7087
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+Complexity x OS by window (change in complexity effect per unit OS ):
+win = -0.5:
+ contrast           estimate    SE  df lower.CL upper.CL t.ratio p.value
+ cpx0.5 - (cpx-0.5)  -0.2090 0.331 173   -0.861    0.443  -0.632  0.5280
+
+win =  0.5:
+ contrast           estimate    SE  df lower.CL upper.CL t.ratio p.value
+ cpx0.5 - (cpx-0.5)   0.0468 0.331 173   -0.606    0.699   0.142  0.8875
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+Complexity x LP by window (change in complexity effect per unit LP ):
+win = -0.5:
+ contrast           estimate    SE  df lower.CL upper.CL t.ratio p.value
+ cpx0.5 - (cpx-0.5)  -0.0151 0.249 183   -0.506    0.476  -0.061  0.9517
+
+win =  0.5:
+ contrast           estimate    SE  df lower.CL upper.CL t.ratio p.value
+ cpx0.5 - (cpx-0.5)   0.0754 0.249 183   -0.415    0.566   0.303  0.7619
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+
+==================== Split-half reliability (ROI) ====================
+                          measure median  lower  upper
+     Nonwords N400 mean amplitude  0.856  0.787  0.908
+  Nonwords N400 complexity effect -0.696 -1.574 -0.056
+        Words N400 mean amplitude  0.872  0.803  0.918
+    Words N400 family-size effect -0.039 -0.641  0.328
+ Words N400 base-frequency effect -0.379 -1.141  0.116
+     Nonwords N250 mean amplitude  0.784  0.675  0.861
+  Nonwords N250 complexity effect -0.106 -0.661  0.304
+        Words N250 mean amplitude  0.852  0.767  0.904
+    Words N250 family-size effect  0.077 -0.422  0.400
+ Words N250 base-frequency effect -0.649 -1.515 -0.043

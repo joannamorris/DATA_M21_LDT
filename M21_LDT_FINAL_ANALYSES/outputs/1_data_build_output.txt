@@ -1,0 +1,39 @@
+Participant x bin x window cells that are empty (no accepted trial): 1414 of 25810 
+
+Excluded for d' < 0.5 :
+ SubjID  accuracy    dprime
+   S117 0.5151515 0.1011943
+   S141 0.5488215 0.3486448
+   S158 0.5218855 0.1532147
+
+N participants analysed: 56 
+        PC1    PC2
+z_vcb 0.646  0.227
+z_spl 0.446 -0.887
+z_art 0.620  0.403
+r(LP, Dim.1) = 0.999   r(OS, Dim.2) = 0.993   SD(OS) = 0.928   SD(LP) = 1.258 
+
+ERP trials with no valid behavioural record: nonwords 114  words 102 
+
+Correlations among word-level predictors (across words):
+      logBF logFS logWF   Len
+logBF  1.00  0.11  0.42  0.16
+logFS  0.11  1.00  0.00 -0.12
+logWF  0.42  0.00  1.00  0.10
+Len    0.16 -0.12  0.10  1.00
+
+Nonword trials per participant (correct, artifact-free):
+  window get(by) value.mean value.min value.max
+1   N250 complex   28.67857   9.00000  45.00000
+2   N400 complex   28.67857   9.00000  45.00000
+3   N250  simple   38.12500  20.00000  48.00000
+4   N400  simple   38.12500  20.00000  48.00000
+
+Word trials per participant (correct, artifact-free):
+  window get(by) value.mean value.min value.max
+1   N250    High   40.30357  18.00000  47.00000
+2   N400    High   40.30357  18.00000  47.00000
+3   N250     Low   42.05357  19.00000  49.00000
+4   N400     Low   42.05357  19.00000  49.00000
+
+Rows: nonwords 7482   words 9224 

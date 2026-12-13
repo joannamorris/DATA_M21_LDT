@@ -1,0 +1,124 @@
+Loading required package: Matrix
+
+Attaching package: 'lmerTest'
+
+The following object is masked from 'package:lme4':
+
+    lmer
+
+The following object is masked from 'package:stats':
+
+    step
+
+Rows: nonwords 67338  words 83016 
+
+Fitted in 2.2 min; singular: FALSE 
+ Groups                Name        Std.Dev.
+ TrialID.window        (Intercept) 8.80067 
+ SubjID.chlabel.window (Intercept) 1.72720 
+ ItemID                cpx         2.04763 
+ ItemID.1              (Intercept) 0.80195 
+ SubjID                win         2.13140 
+ SubjID.1              (Intercept) 2.33322 
+ Residual                          5.50903 
+
+
+====================  Nonwords by scalp (correct trials)  ====================
+                              term df1     df2    F      p eta_p2
+                               cpx   1   100.5 0.00 0.9640      0
+                           cpx:win   1  7202.0 0.19 0.6630      0
+                            cpx:OS   1  6563.1 0.04 0.8450      0
+                    cpx:Laterality   2 59052.5 3.76 0.0232      0
+                   cpx:Anteriority   2 59052.5 2.42 0.0890      0
+                            cpx:LP   1  7249.8 0.00 0.9530      0
+                        cpx:win:OS   1  7201.2 0.19 0.6630      0
+                cpx:win:Laterality   2 59052.5 0.64 0.5250      0
+                 cpx:OS:Laterality   2 59042.1 1.18 0.3070      0
+               cpx:win:Anteriority   2 59052.5 0.36 0.6950      0
+                cpx:OS:Anteriority   2 59042.1 0.24 0.7840      0
+        cpx:Laterality:Anteriority   4 59052.5 0.21 0.9310      0
+                        cpx:win:LP   1  7210.5 0.10 0.7570      0
+             cpx:win:OS:Laterality   2 59042.1 0.03 0.9720      0
+            cpx:win:OS:Anteriority   2 59042.1 0.28 0.7550      0
+    cpx:win:Laterality:Anteriority   4 59052.5 0.05 0.9950      0
+     cpx:OS:Laterality:Anteriority   4 59042.1 1.74 0.1380      0
+ cpx:win:OS:Laterality:Anteriority   4 59042.1 0.08 0.9880      0
+
+Significant terms involving the scalp factors: cpx:Laterality 
+
+Fitted in 3.9 min; singular: FALSE 
+ Groups                Name        Std.Dev.
+ TrialID.window        (Intercept) 8.53893 
+ SubjID.chlabel.window (Intercept) 1.54497 
+ WordID                (Intercept) 0.84010 
+ SubjID                win         2.05867 
+ SubjID.1              bf          0.68944 
+ SubjID.2              fs          1.08151 
+ SubjID.3              (Intercept) 2.21867 
+ Residual                          5.45141 
+
+
+====================  Words by scalp (correct trials)  ====================
+                             term df1     df2    F        p eta_p2
+                               fs   1    72.0 2.53 0.116000  0.034
+                               bf   1    70.4 0.00 0.997000  0.000
+                            fs:bf   1    93.7 0.39 0.535000  0.004
+                           fs:win   1  8915.0 0.06 0.807000  0.000
+                           bf:win   1  8913.2 0.07 0.794000  0.000
+                    fs:Laterality   2 72907.3 0.76 0.468000  0.000
+                    bf:Laterality   2 72906.3 0.44 0.644000  0.000
+                   fs:Anteriority   2 72907.3 7.53 0.000539  0.000
+                   bf:Anteriority   2 72906.3 0.99 0.371000  0.000
+                        fs:bf:win   1  8912.9 0.24 0.624000  0.000
+                 fs:bf:Laterality   2 72899.4 0.95 0.386000  0.000
+                fs:win:Laterality   2 72907.3 0.06 0.940000  0.000
+                bf:win:Laterality   2 72906.3 0.10 0.909000  0.000
+                fs:bf:Anteriority   2 72899.4 1.63 0.196000  0.000
+               fs:win:Anteriority   2 72907.3 0.43 0.650000  0.000
+               bf:win:Anteriority   2 72906.3 0.45 0.636000  0.000
+        fs:Laterality:Anteriority   4 72907.3 0.37 0.831000  0.000
+        bf:Laterality:Anteriority   4 72906.3 1.37 0.242000  0.000
+             fs:bf:win:Laterality   2 72899.4 0.72 0.487000  0.000
+            fs:bf:win:Anteriority   2 72899.4 0.46 0.633000  0.000
+     fs:bf:Laterality:Anteriority   4 72899.4 0.14 0.967000  0.000
+    fs:win:Laterality:Anteriority   4 72907.3 0.06 0.994000  0.000
+    bf:win:Laterality:Anteriority   4 72906.3 0.06 0.992000  0.000
+ fs:bf:win:Laterality:Anteriority   4 72899.4 0.09 0.985000  0.000
+
+Significant terms involving the scalp factors: fs:Anteriority 
+
+--- Follow-up: cpx:Laterality ---
+NOTE: Results may be misleading due to involvement in interactions
+Laterality = Left:
+ contrast           estimate    SE  df lower.CL upper.CL t.ratio p.value
+ cpx0.5 - (cpx-0.5)  -0.1809 0.304 108   -0.783    0.422  -0.595  0.5531
+
+Laterality = Midline:
+ contrast           estimate    SE  df lower.CL upper.CL t.ratio p.value
+ cpx0.5 - (cpx-0.5)   0.0377 0.304 108   -0.565    0.640   0.124  0.9014
+
+Laterality = Right:
+ contrast           estimate    SE  df lower.CL upper.CL t.ratio p.value
+ cpx0.5 - (cpx-0.5)   0.1006 0.304 108   -0.502    0.703   0.331  0.7413
+
+Results are averaged over the levels of: win, Anteriority 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+
+--- Follow-up: fs:Anteriority ---
+NOTE: Results may be misleading due to involvement in interactions
+Anteriority = Frontal:
+ contrast         estimate    SE df lower.CL upper.CL t.ratio p.value
+ fs0.5 - (fs-0.5)    0.259 0.295 77  -0.3281    0.846   0.878  0.3827
+
+Anteriority = Central:
+ contrast         estimate    SE df lower.CL upper.CL t.ratio p.value
+ fs0.5 - (fs-0.5)    0.519 0.295 77  -0.0679    1.106   1.761  0.0822
+
+Anteriority = Parietal:
+ contrast         estimate    SE df lower.CL upper.CL t.ratio p.value
+ fs0.5 - (fs-0.5)    0.605 0.295 77   0.0177    1.192   2.051  0.0436
+
+Results are averaged over the levels of: bf, win, Laterality 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 

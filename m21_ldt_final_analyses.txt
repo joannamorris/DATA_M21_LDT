@@ -1,0 +1,480 @@
+==============================================================================
+m21_ldt -- FINAL SPECIFICATION OF ALL AGREED ANALYSES
+Lexical decision, single-trial ERPs (N250, N400), individual differences in
+Orthographic Sensitivity (OS) and Language Proficiency (LP)
+Compiled 11 December 2026 from the final scripts, R output and the final
+LaTeX results file (m21_ldt_stats_results.tex, N = 56).
+==============================================================================
+
+Contents
+  0.  Status, sources and open items
+  1.  Hypotheses (as stated by Joanna Morris)
+  2.  Participants and exclusions
+  3.  Individual-difference measures (PCA)
+  4.  Behavioural scoring and d'
+  5.  Items
+  6.  ERP measures and trial inclusion
+  7.  Coding and modelling conventions
+  8.  Behavioural models
+  9.  ERP models: words (primary)
+  10. ERP model: nonwords (primary)
+  11. Split-half reliability (ERP and behaviour)
+  12. Supplementary grid (scalp) analyses
+  13. Follow-up reliability analyses (talk; not yet in the paper)
+  14. Figures
+  15. What was considered and dropped
+  16. Software, files and run order
+
+
+------------------------------------------------------------------------------
+0. STATUS, SOURCES AND OPEN ITEMS
+------------------------------------------------------------------------------
+Source of truth for every number below: the final LaTeX file
+(m21_ldt_stats_results.tex, the version with a single remaining "% CHECK").
+Where scripts or logs disagree with it, the LaTeX file wins: the attached
+output_roi.txt is from an earlier run with 57 participants (before S147 was
+excluded) and its numbers are superseded.
+
+OPEN ITEMS
+  a. FINAL ROI SCRIPT MISSING. The copy of m21_ldt_single_trial_roi.R in the
+     files sent back is the earlier, words-only version. The final version
+     also contained (i) extra random-effects fallbacks for the N250 model
+     (dropping the by-word term), (ii) the nonword Complexity x Window x
+     (OS + LP) model and its follow-ups, and (iii) the ERP split-half
+     reliability. Its full specification is in sections 9-11; the script
+     needs to be rebuilt and rerun to confirm the numbers.
+  b. DOUBLE-EPOCH BINS (decision deferred until after the talk). Seven bins
+     have ntrials.accepted = 2 although the logs show each item once:
+       S135: W_c201_w40 (enjoyment), W_c202_w30 (jumping)
+       S144: NW_c203_w12, NW_c204_w01, NW_c204_w03,
+             W_c201_w21 (buyer), W_c202_w34 (boneless)
+     They are EXCLUDED from the grand-average figures but still INCLUDED in
+     all statistical analyses. Dropping them requires one change to the
+     data-build script and a rerun of all models.
+  c. SUPPLEMENT TEXT. The grid models still need a full description in the
+     Supplementary Material (the last "% CHECK" in the LaTeX file).
+  d. SKILL-TEST RELIABILITY. Current values are estimates (section 13.2).
+     The item-level Qualtrics response exports (spelling, vocabulary, author
+     recognition) would allow KR-20/alpha to be computed directly.
+  e. Not yet added to the paper: OS/LP reliability, trials-needed analysis,
+     reliability of the skill tests (section 13).
+
+
+------------------------------------------------------------------------------
+1. HYPOTHESES (as stated by Joanna Morris)
+------------------------------------------------------------------------------
+  H1 Nonwords: OS matters more for early, form-based (morpho-orthographic)
+     processing of complex nonwords (N250) than for later, meaning-based
+     (morpho-semantic) processing (N400).
+       Test: Complexity x OS x Window.
+  H2 Words, N250: OS modulates the base frequency effect.
+       Test: Base Frequency x OS.
+  H3 Words, N400: LP modulates the family size effect.
+       Test: Family Size x LP.
+  (H2 and H3 are the "original hypotheses". The study was not preregistered.)
+
+
+------------------------------------------------------------------------------
+2. PARTICIPANTS AND EXCLUSIONS
+------------------------------------------------------------------------------
+Tested: 76. Excluded: 20. Final analysed sample: 56 (same sample in every
+behavioural and ERP analysis).
+
+  Ineligible (6)
+    S130, S132, S133   older than 26
+    S137, S157         not native English speakers
+    S147               reported a language disability
+  Incomplete data (10)
+    S103, S148, S149, S165   no usable EEG
+    S152, S162               no language-test data (no OS/LP scores)
+    S151, S161, S164         incomplete language-test data (also absent from
+                             the ERP measurement files)
+    S166                     no behavioural data recorded (trials cannot be
+                             scored; has vocabulary, spelling and EEG)
+  Performance (4)
+    S140                     no responses on the task (every trial timed out)
+    S117, S141, S158         d' < 0.5 (d' 0.10-0.35; accuracy 52-55%)
+
+Note: the "Included LDT" flag in erp_fs_dmg.csv does not drop S140; it is
+removed explicitly in R.
+
+Final sample: 41 female, 14 male, 1 did not report; age 18-25 (M = 19.6,
+SD = 1.6). Race (select all that apply): 44 White, 6 more than one race,
+4 Black, 1 Asian; ethnicity asked separately: 3 Hispanic or Latino; 1 did not
+report race or ethnicity. No socioeconomic data collected.
+d' in the analysed sample: M = 2.10 (range 0.73-3.08).
+
+
+------------------------------------------------------------------------------
+3. INDIVIDUAL-DIFFERENCE MEASURES (PCA)
+------------------------------------------------------------------------------
+Tests (Qualtrics):
+  Vocabulary        50 five-choice items with sentence stems (source test not
+                    identified)
+  Spelling          80 two-choice items, correct vs misspelt (one item,
+                    unforeseen/unforseen, appears twice: 79 unique words;
+                    source not identified)
+  Author recognition 33 real authors + 33 foils, yes/no; score = hits minus
+                    false alarms (Stanovich & West style; real authors
+                    resemble Acheson, Wells & MacDonald 2008; exact source of
+                    this 66-item version not confirmed)
+
+PCA: prcomp on z_vcb, z_spl, z_art (centred and scaled), rerun on the 56
+analysed participants. Signs fixed so that LP loads positively on vocabulary
+and OS loads positively on spelling.
+  LP = PC1, 52.7% of variance; loadings vocabulary .65, spelling .45,
+       author recognition .62
+  OS = PC2, 28.7% of variance; loadings spelling .89, vocabulary -.23,
+       author recognition -.40
+  Uncorrelated by construction, centred on zero. SD(LP) = 1.26, SD(OS) = 0.93.
+  OS and LP enter all models as raw component scores, so their coefficients
+  are PER UNIT of the score, not per SD. (Interaction CIs were also converted
+  to per SD where stated.)
+
+
+------------------------------------------------------------------------------
+4. BEHAVIOURAL SCORING AND d'
+------------------------------------------------------------------------------
+Scored from the raw OpenSesame logs (rt_data_hc_A.csv, rt_data_hc_B_fixed.csv).
+  Response deadline: 1,000 ms from target onset (confirmed from
+  FIN__AB__M21__7_10_17.osexp and FIN__BA__M21__7_10_17.osexp).
+  Answered:  key "/" or "z" (capital Z counted as z) with RT > 0
+  Correct:   key matches the required response
+  "None" (no response by the deadline): error
+  Any other key, or RT = 0: invalid, treated as missing (about 3 per person)
+d': per participant over all scored trials; hits = correct "word" responses
+to words, false alarms = "word" responses to nonwords; log-linear correction
+(+0.5 to counts, +1 to totals). Exclusion criterion: d' < 0.5.
+
+
+------------------------------------------------------------------------------
+5. ITEMS
+------------------------------------------------------------------------------
+Nonwords: complex (base + real suffix, e.g. gasful) vs simple (same base +
+non-suffix ending, e.g. gasfil), counterbalanced across lists AB and BA.
+  Removed (presented incorrectly):
+    trueness, boil   real English words        (AB 203 15; BA 204 18)
+    ime              presented without its base (BA 204 20)
+    adoptish (item 319)  presented in its complex form in both lists, so no
+                     simple counterpart (the stimulus CSV is wrong for this
+                     item; the logs and experiment files show ADOPTISH twice)
+Words: suffixed words selected in small/large family size groups (cond 201
+small, 202 large) and high/low base frequency groups (BF_Split).
+  Removed: design (not suffixed). 99 words analysed.
+Item properties: log base frequency and log family size (natural log; for
+nonwords at base level, same in both lists); for words also log10 whole-word
+frequency (Log10WF) and whole-word length (WholeFormLength).
+
+
+------------------------------------------------------------------------------
+6. ERP MEASURES AND TRIAL INCLUSION
+------------------------------------------------------------------------------
+  Single-trial ERPs: each critical item in its own bin (ERPLAB; BDF bin labels
+  carry condition, item and group codes; stimulus strings removed from labels
+  to avoid the ERPLAB "bin" parsing error).
+  Baseline: -200 to 0 ms. Mean amplitude windows: N250 200-300 ms, N400
+  300-500 ms.
+  Empty bins (artefact-rejected item: ERPLAB writes 0.000 on all channels)
+  are treated as missing and dropped.
+  ROI (primary): C3, CZ, C4, CP1, CP2, CP5, CP6, P3, Pz, P4 (all C, CP and P
+  sites except P7 and P8, judged too lateral), averaged per trial.
+  Grid (supplement only): F3, Fz, F4, C3, CZ, C4, P3, Pz, P4.
+  ERP and RT analyses use correct trials only (correctness from the raw logs;
+  ERP trials with no valid behavioural record are dropped).
+  Retained per participant (correct, artefact-free), per window:
+    words    82.4 (range 38-94)
+    nonwords 66.8 (29-88): complex 28.7 (9-45), simple 38.1 (20-48)
+
+
+------------------------------------------------------------------------------
+7. CODING AND MODELLING CONVENTIONS
+------------------------------------------------------------------------------
+  Two-level factors coded -0.5 / +0.5:
+    cpx  simple -0.5, complex +0.5
+    win  N250 -0.5, N400 +0.5
+    fs   small -0.5, large +0.5       (group coding, words)
+    bf   low -0.5, high +0.5          (group coding, words)
+  Item predictors z-scored across items: zLogBF, zLogFS, zLogWF, zLen.
+  OS and LP: continuous component scores (per unit).
+  Models: lme4 lmer (linear) / glmer (logistic), bobyqa, maxfun 2e5;
+  Satterthwaite df (lmerTest) for linear models.
+  Crossed random effects for participants and items in every model.
+  Random-effects selection (fit_first_ok): candidates tried in a fixed order,
+  from by-participant and by-item slopes for the predictors of interest down
+  to intercepts; the first candidate that is non-singular AND produces no
+  convergence warning is kept (warnings captured per candidate with
+  withCallingHandlers).
+  When a slope is dropped because its variance is estimated at zero, the
+  fixed effect is tested against trial-level variability (large df).
+  Follow-ups: emmeans/emtrends, item effect at moderator mean and +/- 1 SD.
+  Effect size: partial eta squared from t and df, reported for significant
+  effects in linear models only.
+  Continuous item measures are primary; group codings are sensitivity checks
+  (MacCallum et al., 2002).
+  OS and LP in word models: the hypothesised moderator in the interaction;
+  the other skill measure as a main effect only ("Option 1").
+
+
+------------------------------------------------------------------------------
+8. BEHAVIOURAL MODELS (m21_ldt_behaviour.R)
+------------------------------------------------------------------------------
+OS and LP as main effects only (indices of overall efficiency).
+Accuracy: logistic, valid trials (timeouts = errors). RT: log(RT), correct
+answered trials. RT effects reported as % change (exponentiated coefficient);
+complexity RT back-transformed with regrid(update(emmeans(...), tran="log")).
+
+8.1 Nonwords
+  Accuracy: acc ~ cpx + zLogBF + zLogFS + OS + LP
+    RE candidates: (1+cpx|SubjID)+(1|ItemID); (1+cpx||SubjID)+(1|ItemID);
+                   (1|SubjID)+(1|ItemID)
+    Final: correlated by-participant intercept + complexity slope;
+           by-item intercept
+  RT: log(rt) ~ cpx + zLogBF + zLogFS + OS + LP
+    RE candidates: (1+cpx|SubjID)+(1+cpx|ItemID); (1+cpx|SubjID)+(1|ItemID);
+                   (1+cpx||SubjID)+(1|ItemID); (1|SubjID)+(1|ItemID)
+    Final: correlated by-participant and by-item intercepts + complexity slopes
+  Results
+    Complexity, accuracy: complex 65.3% [60.0, 70.2] vs simple 88.6%
+      [85.4, 91.2]; OR = 0.24 [0.20, 0.29], z = -16.62, p < .001
+    Complexity, RT: +5.3% [3.6, 7.0] (723 vs 687 ms), t(79.8) = 6.38,
+      p < .001, eta_p^2 = .34
+    Base frequency: accuracy OR = 0.77 per SD, z = -2.86, p = .004;
+      RT +2.3% per SD, t(99.6) = 3.81, p < .001, eta_p^2 = .13
+    Family size: no reliable effect (ps >= .07)
+    LP: accuracy OR = 1.31 per unit [1.12, 1.53], z = 3.44, p < .001
+    OS: accuracy OR = 1.21 [0.97, 1.50], z = 1.71, p = .086
+    OS, LP on RT: p = .143, p = .201
+
+8.2 Words
+  Accuracy: acc ~ zLogFS + zLogBF + zLogWF + zLen + OS + LP
+    RE: (1|SubjID)+(1|WordID)
+  RT: log(rt) ~ same fixed effects
+    RE candidates: (1+zLogFS+zLogBF|SubjID)+(1|WordID);
+                   (1+zLogFS+zLogBF||SubjID)+(1|WordID); (1|SubjID)+(1|WordID)
+    Final (both models): by-participant and by-word intercepts
+  Results (RT per SD)
+    Family size -1.5%, t(89.9) = -3.22, p = .002, eta_p^2 = .10
+    Base frequency -1.3%, t(96.9) = -2.50, p = .014, eta_p^2 = .06
+    Whole-word frequency -2.0%, t(91.1) = -4.02, p < .001, eta_p^2 = .15
+    Length +1.5%, t(91.8) = 3.22, p = .002, eta_p^2 = .10
+  Accuracy: word frequency OR = 1.34, z = 3.04, p = .002; base frequency
+    OR = 1.26, z = 2.38, p = .017. OS and LP: ps >= .14.
+
+
+------------------------------------------------------------------------------
+9. ERP MODELS: WORDS (primary; ROI; one model per window)
+------------------------------------------------------------------------------
+9.1 N400: Family Size x LP (H3)
+  value ~ zLogFS * LP + OS + zLogBF + zLogWF + zLen
+  RE candidates: (1+zLogFS|SubjID)+(1+LP|WordID); (1+zLogFS|SubjID)+(1|WordID);
+                 (1+zLogFS||SubjID)+(1|WordID); (1|SubjID)+(1|WordID)
+  Final: by-participant and by-word intercepts
+  Results
+    Family size b = 0.32 uV per SD [0.03, 0.61], t(91.9) = 2.20, p = .030,
+      eta_p^2 = .05
+    Family size x LP b = -0.02 [-0.22, 0.18], t(4480.1) = -0.24, p = .811;
+      per SD of LP: 95% CI -0.28 to 0.22 uV
+      FS effect at LP -1 SD 0.35 uV (p = .072), +1 SD 0.29 uV (p = .139)
+    Word frequency b = 0.45 [0.13, 0.76], t(93.5) = 2.83, p = .006,
+      eta_p^2 = .08
+    OS b = 1.13 per unit OS [0.38, 1.88], t(53.4) = 3.01, p = .004,
+      eta_p^2 = .14 (overall amplitude; not a morphological effect)
+    Base frequency, length, LP: ps >= .78
+  Group coding (fs * LP + OS + bf + zLogWF + zLen):
+    family size b = 0.53 [-0.04, 1.11], t(93.2) = 1.84, p = .068;
+    interaction p = .827
+  REPORTING NOTE: present family size as modest (significant continuous,
+  not with the two selection groups).
+
+9.2 N250: Base Frequency x OS (H2)
+  value ~ zLogBF * OS + LP + zLogFS + zLogWF + zLen
+  RE candidates: (1+zLogBF|SubjID)+(1+OS|WordID); (1+zLogBF|SubjID)+(1|WordID);
+                 (1+zLogBF||SubjID)+(1|WordID); (1|SubjID)+(1|WordID);
+                 (1+zLogBF|SubjID); (1+zLogBF||SubjID); (1|SubjID)
+  Final: by-participant intercepts only (word variance and participants'
+  base frequency slopes estimated at zero)
+  Results
+    Base frequency b = 0.03 [-0.27, 0.32], t(4555.3) = 0.18, p = .857
+    Base frequency x OS b = -0.07 [-0.35, 0.22], t(4554.6) = -0.46, p = .647;
+      per SD of OS: 95% CI -0.33 to 0.20 uV
+      BF effect at OS -1 SD 0.09 uV (p = .652), +1 SD -0.03 uV (p = .868)
+    Family size (covariate) b = 0.32 [0.07, 0.58], t(4553.6) = 2.52,
+      p = .012, eta_p^2 < .01
+    Other predictors: ps >= .09
+  Group coding (bf * OS + LP + fs + zLogWF + zLen): interaction p = .640
+
+
+------------------------------------------------------------------------------
+10. ERP MODEL: NONWORDS (primary; ROI; both windows in one model) (H1)
+------------------------------------------------------------------------------
+  value ~ cpx * win * (OS + LP) + (zLogBF + zLogFS) * win
+  RE candidates: (1+cpx*win|SubjID)+(1+cpx*win|ItemID);
+                 (1+cpx*win||SubjID)+(1+cpx+win||ItemID);
+                 (1+cpx+win||SubjID)+(1+cpx||ItemID); ...
+  Final: (1 + cpx + win || SubjID) + (1 + cpx || ItemID)
+         (uncorrelated by-participant intercepts, complexity and window
+         slopes; uncorrelated by-item intercepts and complexity slopes)
+  Results
+    Complexity effect: N250 -0.10 uV [-0.83, 0.63], t(143) = -0.27, p = .788;
+      N400 0.14 uV [-0.59, 0.87], t(143) = 0.37, p = .709
+    Complexity x OS x Window b = 0.26 [-0.63, 1.14], t(7144.9) = 0.56,
+      p = .573; per SD of OS: 95% CI -0.59 to 1.06 uV
+    Complexity x OS within window: N250 b = -0.21 [-0.86, 0.44], t(173) =
+      -0.63, p = .528; N400 b = 0.05 [-0.61, 0.70], t(173) = 0.14, p = .888
+    Complexity x OS (averaged over windows) b = -0.08, p = .737; per SD of
+      OS: 95% CI -0.52 to 0.37 uV
+    LP terms with complexity: ps >= .76
+    Window x OS b = 0.63, p = .100; OS b = 0.63, p = .075
+    Covariates (BF, FS and x window): ps >= .64
+  REPORTING NOTE: no complexity effect to moderate, and the nonword
+  intervals are wide; this is the least informative of the three nulls.
+
+
+------------------------------------------------------------------------------
+11. SPLIT-HALF RELIABILITY (ERP and behaviour)
+------------------------------------------------------------------------------
+Method (Parsons, Kruijt & Fox, 2019): for each participant, trials split at
+random into two halves within each condition; the measure computed in each
+half; the halves correlated across the 56 participants; Spearman-Brown
+corrected (2r / (1 + r)); repeated 2,000 times; median and 2.5th/97.5th
+percentiles across splits reported. (The percentiles are the spread across
+splits, NOT a confidence interval for population reliability.)
+Measures: per-participant mean amplitude (average of both conditions) and
+condition differences (complex - simple; large - small family size; high -
+low base frequency), ROI, each window; behavioural condition differences
+(RT on correct trials; accuracy). Behaviour seed: set.seed(20261101).
+
+Results (median [2.5th, 97.5th])
+                                N400                 N250
+  Words, mean amplitude         .87 [.80, .92]       .85 [.77, .90]
+  Words, family size effect    -.04 [-.64, .33]      .08 [-.42, .40]
+  Words, base frequency effect -.38 [-1.14, .12]    -.65 [-1.51, -.04]
+  Nonwords, mean amplitude      .86 [.79, .91]       .78 [.68, .86]
+  Nonwords, complexity effect  -.70 [-1.57, -.06]   -.11 [-.66, .30]
+  Behaviour: complexity RT .33 [.00, .58]; complexity accuracy .12 [-.28, .43];
+             family size RT .15 [-.22, .44]; family size accuracy .20
+             [-.16, .47]
+Interpretation: negative values arise when the variation between
+participants' effects is smaller than measurement error alone predicts;
+read as zero reliability.
+
+
+------------------------------------------------------------------------------
+12. SUPPLEMENTARY GRID (SCALP) ANALYSES (m21_ldt_single_trial_scalp.R)
+------------------------------------------------------------------------------
+Nine grid electrodes kept separate; Laterality (Left/Midline/Right) x
+Anteriority (Frontal/Central/Parietal), contr.sum; only terms involving the
+design variables examined. Type III F tests, Satterthwaite.
+  Nonwords:
+    value ~ cpx*win*OS*Laterality*Anteriority + cpx*win*LP + (zLogBF+zLogFS)*win
+      + (1 + win || SubjID) + (1 + cpx || ItemID)
+      + (1 | SubjID:chlabel:window) + (1 | TrialID:window)
+  Words (group coding):
+    value ~ fs*bf*win*Laterality*Anteriority + (zLogWF+zLen)*win + (OS+LP)*win
+      + (1 + fs + bf + win || SubjID) + (1 | WordID)
+      + (1 | SubjID:chlabel:window) + (1 | TrialID:window)
+  Follow-ups: design effect at each level of the scalp factor(s) in each
+  significant scalp term (by window if Window is in the term).
+Results
+  No term combining complexity with OS significant (ps >= .13).
+  Complexity x Laterality F(2, 59053) = 3.76, p = .023; complexity effect not
+    significant at any laterality (ps >= .55).
+  Family size x Anteriority F(2, 72907) = 7.53, p < .001: frontal 0.26 uV
+    (p = .383), central 0.52 (p = .082), parietal 0.61 (p = .044).
+  Caution: scalp interactions are tested against electrode-level variability
+  within trials.
+
+
+------------------------------------------------------------------------------
+13. FOLLOW-UP RELIABILITY ANALYSES (talk; not yet in the paper)
+------------------------------------------------------------------------------
+13.1 Trials needed (trials_needed.py; seed 20261113)
+  Method: per participant and condition, mean, variance and trial count of
+  ROI amplitude. Observed between-person variance of the measure = true
+  variance (tau^2) + mean sampling noise (var_A/n_A + var_B/n_B for a
+  difference; quarter of that for the average). tau^2 by method of moments;
+  upper bound from 2,000 bootstrap resamples of participants. Reliability with
+  n trials per condition = tau^2 / (tau^2 + (s2_A + s2_B)/n); trials needed
+  for target rho = (s2_A + s2_B) rho / (tau^2 (1 - rho)).
+  Check: predicted mean-amplitude reliability .79-.88, matching split-half.
+  Results (trials per condition for reliability .70)
+    Mean amplitude, any condition        about 10-20
+    Complexity effect, N250              338 at best (upper 95% bound)
+    Complexity effect, N400              no finite number (bound is zero)
+    Family size effect, N250             232 at best; 1,477 at the estimate
+    Family size effect, N400             261 at best
+    Base frequency effect, both windows  no finite number
+  Observed SD of condition differences 1.5-2.1 uV vs noise SD 2.0-2.3 uV;
+  trial SD about 8.7-9.1 uV; current trials about 33-41 per condition.
+
+13.2 Reliability of the skill measures (estimates)
+  KR-21 from total scores (lower bound; assumes equal item difficulty):
+    spelling (80 items) .66; vocabulary (50 items) .80
+  Author recognition: KR-21 not applicable (hits minus false alarms);
+    assumed range .70-.90.
+  Composite reliability of OS and LP (Mosier's formula for a weighted
+    composite, PCA weights, test intercorrelations in the analysed sample):
+    LP about .83-.88; OS about .62-.66 (across assumed author-recognition
+    reliability .70-.90). Assumes independent errors and treats the PCA
+    weights as fixed.
+  Attenuation: maximum observable correlation = sqrt(rel_effect x rel_skill).
+    With the most reliable ERP effect (.08): about .23 (OS) and .26 (LP).
+  To replace with exact values: item-level Qualtrics exports -> KR-20.
+
+
+------------------------------------------------------------------------------
+14. FIGURES (talk)
+------------------------------------------------------------------------------
+  m21_ldt_grand_averages.py: grand averages from the 56 .erp files; bins with
+    ntrials.accepted != 1 (the seven double-epoch bins) excluded; average
+    within participant, then across participants.
+  m21_ldt_plots.py / slide figures: ROI waveforms (negative up; N250 and N400
+    windows shaded) for complex vs simple nonwords, high vs low word frequency
+    (median split on logWF over 99 words, display only) and large vs small
+    family size; scalp maps of difference waves (N400 then N250, common
+    scale); split-half reliability plot; one-split scatter (nonwords, N400).
+  Talk deck (Slides artifact): programme title on the cover; analysis history
+    stated on the predictions slide; family size presented as modest;
+    OS/LP odds ratios and the OS N400 effect given per unit.
+
+
+------------------------------------------------------------------------------
+15. WHAT WAS CONSIDERED AND DROPPED
+------------------------------------------------------------------------------
+  - Earlier analyses and draft (project log sections 4-8; four-way
+    interactions; "double dissociation" framing): superseded by the
+    single-trial reanalysis. Earlier models had no item random effects and no
+    by-participant slopes for base frequency or family size.
+  - Grid-averaged models (the "value" column written by the data-build
+    script): not used for inference; replaced by the ROI and grid analyses.
+  - Interactions of OS and LP with every predictor in the word models:
+    rejected in favour of Option 1 (section 7).
+  - Group coding as primary for words: kept only as a sensitivity check.
+  - Behavioural interactions with OS/LP: not tested (main effects only).
+  - Window after 500 ms (late nonword difference ~550-700 ms): not tested;
+    observation only.
+
+
+------------------------------------------------------------------------------
+16. SOFTWARE, FILES AND RUN ORDER
+------------------------------------------------------------------------------
+  R 4.3.3; lme4 1.1.35.1; lmerTest 3.1.3; emmeans 1.10.0.
+  Python 3 (scipy for .erp files; MNE and matplotlib for figures).
+  Run order:
+    1. m21_ldt_single_trial.R   data build, scoring, d', exclusions, PCA
+                                -> single_trial_output/
+    2. m21_ldt_single_trial_roi.R   word and nonword ROI models, ERP
+                                    reliability (FINAL VERSION TO BE REBUILT;
+                                    see 0a)
+    3. m21_ldt_behaviour.R      behavioural models and reliability
+    4. m21_ldt_single_trial_scalp.R   supplementary grid models
+    5. trials_needed.py; skill reliability script (to be recreated)
+    6. m21_ldt_grand_averages.py, m21_ldt_plots.py (figures)
+  Inputs: M21_LDT_mea_200_300_bl_n200_0.csv, M21_LDT_mea_300_500_bl_n200_0.csv,
+    rt_data_hc_A.csv, rt_data_hc_B_fixed.csv, demo_lang_vsl_pca_hc.csv,
+    frq_nw.csv, frq_cw.csv, m21_stimuli_AB.csv, m21_stimuli_BA.csv,
+    single-trial .erp files (figures only).
+  ERPLAB pipeline: ERP_pipeline_v2_seeded.m with validate_bdf and
+    check_bins_assigned safeguards; faulty nonword items (ime, boil, trueness)
+    omitted from the BDFs.
+==============================================================================

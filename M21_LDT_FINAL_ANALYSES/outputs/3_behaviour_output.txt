@@ -1,0 +1,128 @@
+Loading required package: Matrix
+
+Attaching package: 'lmerTest'
+
+The following object is masked from 'package:lme4':
+
+    lmer
+
+The following object is masked from 'package:stats':
+
+    step
+
+Participants: 56 
+Nonword items: 99  Word items: 99 
+Scored trials: nonwords 5380  words 5470 
+
+Nonwords: accuracy (proportion) and correct RT (ms), mean of participant means:
+  Complexity     acc.M    acc.SD      rt.M     rt.SD
+1    Complex 0.6288395 0.1656080 729.80156  75.71528
+2     Simple 0.8373431 0.1411441 699.16976  73.28045
+
+Words by family size group (201 small, 202 large):
+     FS      acc.M     acc.SD      rt.M     rt.SD
+1 large 0.88670038 0.06740794 600.73533  64.20471
+2 small 0.89047864 0.07908611 623.54364  60.75900
+
+Random effects used: (1 + cpx | SubjID) + (1 | ItemID) 
+
+
+====================  Nonwords accuracy (logistic)  ====================
+ Groups Name        Std.Dev. Corr  
+ ItemID (Intercept) 0.61956        
+ SubjID (Intercept) 0.75032        
+        cpx         0.21842  -0.955
+            Estimate Std. Error  z value  Pr(>|z|)
+(Intercept)  1.34300    0.12530  10.7200 8.234e-27
+cpx         -1.42300    0.08563 -16.6200 5.212e-62
+zLogBF      -0.26770    0.09356  -2.8610 4.225e-03
+zLogFS       0.02337    0.09134   0.2559 7.981e-01
+OS           0.18880    0.11020   1.7140 8.647e-02
+LP           0.26900    0.07823   3.4380 5.856e-04
+
+Accuracy by complexity (probability scale):
+  cpx  prob     SE  df asymp.LCL asymp.UCL
+ -0.5 0.886 0.0148 Inf     0.854     0.912
+  0.5 0.653 0.0262 Inf     0.600     0.702
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+
+Random effects used: (1 + cpx | SubjID) + (1 + cpx | ItemID) 
+
+
+====================  Nonwords log RT (correct trials)  ====================
+ Groups   Name        Std.Dev. Corr  
+ ItemID   (Intercept) 0.037629       
+          cpx         0.055275 -0.010
+ SubjID   (Intercept) 0.105444       
+          cpx         0.023469 0.052 
+ Residual             0.143567       
+            Estimate Std. Error    df t value   Pr(>|t|)
+(Intercept)  6.56100   0.014800 60.54 443.300 5.216e-108
+cpx          0.05122   0.008030 79.80   6.379  1.084e-08
+zLogBF       0.02263   0.005934 99.59   3.814  2.370e-04
+zLogFS      -0.01063   0.005829 95.38  -1.823  7.137e-02
+OS          -0.02311   0.015540 53.24  -1.487  1.430e-01
+LP          -0.01485   0.011470 53.37  -1.295  2.010e-01
+
+RT by complexity (ms, back-transformed):
+  cpx emmean   SE   df lower.CL upper.CL t.ratio p.value
+ -0.5    687 10.5 63.9      666      708  65.513  <.0001
+  0.5    723 11.2 63.2      700      745  64.370  <.0001
+
+Degrees-of-freedom method: inherited from satterthwaite when re-gridding 
+Confidence level used: 0.95 
+Complex / simple RT ratio:
+ contrast           ratio      SE   df lower.CL upper.CL null t.ratio p.value
+ cpx0.5 / (cpx-0.5)  1.05 0.00845 79.8     1.04     1.07    1   6.379  <.0001
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+Tests are performed on the log scale 
+
+Random effects used: (1 | SubjID) + (1 | WordID) 
+
+
+====================  Words accuracy (logistic)  ====================
+ Groups Name        Std.Dev.
+ WordID (Intercept) 0.72312 
+ SubjID (Intercept) 0.61125 
+                  Estimate Std. Error z value  Pr(>|z|)
+(Intercept)        2.47900    0.12340 20.0900 8.883e-90
+z_logFS            0.12590    0.08987  1.4010 1.613e-01
+z_logBF            0.23140    0.09708  2.3840 1.713e-02
+z_Log10WF          0.29360    0.09651  3.0420 2.349e-03
+z_WholeFormLength -0.05522    0.08974 -0.6153 5.383e-01
+OS                 0.09312    0.10420  0.8941 3.713e-01
+LP                 0.10970    0.07536  1.4550 1.456e-01
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + z_logFS + z_logBF | SubjID) + (1 | WordID) 
+boundary (singular) fit: see help('isSingular')
+Dropped (singular / convergence warning): (1 + z_logFS + z_logBF || SubjID) + (1 | WordID) 
+
+Random effects used: (1 | SubjID) + (1 | WordID) 
+
+
+====================  Words log RT (correct trials)  ====================
+ Groups   Name        Std.Dev.
+ WordID   (Intercept) 0.037697
+ SubjID   (Intercept) 0.100647
+ Residual             0.167524
+                   Estimate Std. Error    df  t value   Pr(>|t|)
+(Intercept)        6.400000   0.014180 60.92 451.2000 4.578e-109
+z_logFS           -0.014720   0.004580 89.89  -3.2150  1.812e-03
+z_logBF           -0.013030   0.005209 96.86  -2.5010  1.405e-02
+z_Log10WF         -0.020090   0.004999 91.07  -4.0200  1.199e-04
+z_WholeFormLength  0.014940   0.004646 91.78   3.2150  1.799e-03
+OS                -0.021490   0.014860 52.78  -1.4460  1.540e-01
+LP                -0.005861   0.010960 52.88  -0.5347  5.951e-01
+
+
+==================== Split-half reliability (behaviour) ====================
+                                            median  lower upper
+Nonwords: complexity effect on RT (correct)  0.335  0.004 0.577
+Nonwords: complexity effect on accuracy      0.122 -0.282 0.430
+Words: family size effect on RT (correct)    0.145 -0.224 0.437
+Words: family size effect on accuracy        0.199 -0.159 0.471
